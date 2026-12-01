@@ -78,7 +78,7 @@ namespace nwo5::utils {
             modifier & KeyboardModifier::Control 
             #ifdef GEODE_IS_MACOS
             && !(CGEventSourceFlagsState(kCGEventSourceStateCombinedSessionState) & kCGEventFlagMaskControl)
-            #elif
+            #else
             && CCKeyboardDispatcher::get()->getControlKeyPressed()
             #endif
         ) {
