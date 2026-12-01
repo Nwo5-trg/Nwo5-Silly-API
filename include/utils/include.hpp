@@ -6,6 +6,7 @@
 #include "color-type.hpp"
 #include "easings.hpp"
 #include "array.hpp"
+#include "string.hpp"
 
 #include <ranges>
 

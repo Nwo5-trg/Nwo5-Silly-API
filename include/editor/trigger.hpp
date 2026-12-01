@@ -198,8 +198,7 @@ namespace nwo5::editor::trigger {
 
 // making this collapsable
 namespace nwo5::editor::trigger {
-    static constexpr int COLOR_TRIGGER = 899;
-    template<> struct impl::Trigger<COLOR_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ColorTrigger> {
         static constexpr TriggerInfo info{
             InputType::Color, {InputType::Color, true}, InputType::None, InputType::None, 
             true, false, LabelType::Target,
@@ -208,8 +207,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "target is m_targetColor";
     };
-    static constexpr int MOVE_TRIGGER = 901;
-    template<> struct impl::Trigger<MOVE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::MoveTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, {InputType::Group, true}, {InputType::Group, true}, InputType::None, 
             true, true, LabelType::Target,
@@ -218,8 +216,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "center gid is m_targetModCenterID, targetpos gid is center";
     };
-    static constexpr int STOP_TRIGGER = 1616;
-    template<> struct impl::Trigger<STOP_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::StopTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Control}, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -227,8 +224,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int PULSE_TRIGGER = 1006;
-    template<> struct impl::Trigger<PULSE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::PulseTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Color, InputType::Group}, {InputType::Color, true}, InputType::None, InputType::None, 
             true, false, LabelType::Target,
@@ -237,8 +233,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "always uses target group regardless of mode, duration uses 3 members in EffectGameObject";
     };
-    static constexpr int ALPHA_TRIGGER = 1007;
-    template<> struct impl::Trigger<ALPHA_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AlphaTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             true, false, LabelType::Target,
@@ -246,8 +241,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int TOGGLE_TRIGGER = 1049;
-    template<> struct impl::Trigger<TOGGLE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ToggleTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -256,8 +250,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "color can change based on toggle";
     };
-    static constexpr int SPAWN_TRIGGER = 1268;
-    template<> struct impl::Trigger<SPAWN_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SpawnTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, {InputType::GroupArray, true}, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -265,8 +258,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = SpawnTriggerGameObject;
     };
-    static constexpr int ROTATE_TRIGGER = 1346;
-    template<> struct impl::Trigger<ROTATE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::RotateTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, {InputType::Group, true}, InputType::None, 
             true, true, LabelType::Target,
@@ -274,8 +266,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int SCALE_TRIGGER = 2067;
-    template<> struct impl::Trigger<SCALE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ScaleTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             true, true, LabelType::Target,
@@ -283,8 +274,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = TransformTriggerGameObject;
     };
-    static constexpr int FOLLOW_TRIGGER = 1347;
-    template<> struct impl::Trigger<FOLLOW_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::FollowTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             true, false, LabelType::Target,
@@ -292,8 +282,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int SHAKE_TRIGGER = 1520;
-    template<> struct impl::Trigger<SHAKE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ShakeTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, false, LabelType::None,
@@ -301,8 +290,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int ANIMATION_TRIGGER = 1585;
-    template<> struct impl::Trigger<ANIMATION_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AnimateTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Animation, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -311,8 +299,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "animation id is m_animationID";
     };
-    static constexpr int KEYFRAME_TRIGGER = 3033;
-    template<> struct impl::Trigger<KEYFRAME_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::KeyframeAnimationTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Animation, InputType::None, 
             false, false, LabelType::Target,
@@ -321,8 +308,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = KeyframeAnimTriggerObject;
         static constexpr auto note = "parent gid is center, animation group is m_animationID";
     };
-    static constexpr int FOLLOW_PLAYER_Y_TRIGGER = 1814;
-    template<> struct impl::Trigger<FOLLOW_PLAYER_Y_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::FollowPlayerYTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             true, false, LabelType::Target,
@@ -330,8 +316,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int ADVANCED_FOLLOW_TRIGGER = 3016;
-    template<> struct impl::Trigger<ADVANCED_FOLLOW_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AdvancedFollowTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -340,8 +325,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "follow gid is center";
     };
-    static constexpr int EDIT_ADVANCED_FOLLOW_TRIGGER = 3660;
-    template<> struct impl::Trigger<EDIT_ADVANCED_FOLLOW_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditAdvancedFollowTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Control}, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -349,8 +333,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int RETARGET_ADVANCED_FOLLOW_TRIGGER = 3661;
-    template<> struct impl::Trigger<RETARGET_ADVANCED_FOLLOW_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ReTargetAdvancedFollowTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Control}, InputType::Group, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -359,8 +342,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "follow gid is center";
     };
-    static constexpr int AREA_MOVE_TRIGGER = 3006;
-    template<> struct impl::Trigger<AREA_MOVE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AreaMoveTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -369,8 +351,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EnterEffectObject;
         static constexpr auto note = "easing has 2 types stored in EnterEffectObject, effect id is m_effectID, when m_special target isnt 0, its prioritized over center group";
     };
-    static constexpr int AREA_ROTATE_TRIGGER = 3007;
-    template<> struct impl::Trigger<AREA_ROTATE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AreaRotateTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -379,8 +360,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EnterEffectObject;
         static constexpr auto note = "easing has 2 types stored in EnterEffectObject, effect id is m_effectID, when m_special target isnt 0, its prioritized over center group";
     };
-    static constexpr int AREA_SCALE_TRIGGER = 3008;
-    template<> struct impl::Trigger<AREA_SCALE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AreaScaleTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -389,8 +369,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EnterEffectObject;
         static constexpr auto note = "easing has 2 types stored in EnterEffectObject, effect id is m_effectID, when m_special target isnt 0, its prioritized over center group";
     };
-    static constexpr int AREA_FADE_TRIGGER = 3009;
-    template<> struct impl::Trigger<AREA_FADE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AreaFadeTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -399,8 +378,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EnterEffectObject;
         static constexpr auto note = "easing has 2 types stored in EnterEffectObject, effect id is m_effectID, when m_special target isnt 0, its prioritized over center group";
     };
-    static constexpr int AREA_TINT_TRIGGER = 3010;
-    template<> struct impl::Trigger<AREA_TINT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AreaTintTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Effect, InputType::Color, 
             false, true, LabelType::None,
@@ -409,8 +387,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EnterEffectObject;
         static constexpr auto note = "easing has 2 types stored in EnterEffectObject, effect id is m_effectID, color reference channel is m_tintChannelID, when m_special target isnt 0, its prioritized over center group";
     };
-    static constexpr int EDIT_AREA_MOVE_TRIGGER = 3011;
-    template<> struct impl::Trigger<EDIT_AREA_MOVE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditAreaMoveTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Effect}, InputType::None, InputType::None, InputType::None, 
             false, true, LabelType::None,
@@ -418,8 +395,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int EDIT_AREA_ROTATE_TRIGGER = 3012;
-    template<> struct impl::Trigger<EDIT_AREA_ROTATE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditAreaRotateTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Effect}, InputType::None, InputType::None, InputType::None, 
             false, true, LabelType::None,
@@ -427,8 +403,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int EDIT_AREA_SCALE_TRIGGER = 3013;
-    template<> struct impl::Trigger<EDIT_AREA_SCALE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditAreaScaleTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Effect}, InputType::None, InputType::None, InputType::None, 
             false, true, LabelType::None,
@@ -436,8 +411,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int EDIT_AREA_FADE_TRIGGER = 3014;
-    template<> struct impl::Trigger<EDIT_AREA_FADE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditAreaFadeTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Effect}, InputType::None, InputType::None, InputType::None, 
             false, true, LabelType::None,
@@ -445,8 +419,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int EDIT_AREA_TINT_TRIGGER = 3015;
-    template<> struct impl::Trigger<EDIT_AREA_TINT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditAreaTintTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, InputType::Effect}, InputType::None, InputType::None, InputType::None, 
             false, true, LabelType::None,
@@ -454,8 +427,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int AREA_STOP_TRIGGER = 3024;
-    template<> struct impl::Trigger<AREA_STOP_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AreaStopTrigger> {
         static constexpr TriggerInfo info{
             InputType::Effect, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -464,8 +436,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "effect id is target";
     };
-    static constexpr int BG_TRIGGER = 3029;
-    template<> struct impl::Trigger<BG_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ChangeBackgroundTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -473,8 +444,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = ArtTriggerGameObject;
     };
-    static constexpr int GROUND_TRIGGER = 3030;
-    template<> struct impl::Trigger<GROUND_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ChangeGroundTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -482,8 +452,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = ArtTriggerGameObject;
     };
-    static constexpr int MG_TRIGGER = 3031;
-    template<> struct impl::Trigger<MG_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ChangeMiddlegroundTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -491,8 +460,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = ArtTriggerGameObject;
     };
-    static constexpr int TOUCH_TRIGGER = 1595;
-    template<> struct impl::Trigger<TOUCH_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::TouchTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -500,8 +468,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int COUNT_TRIGGER = 1611;
-    template<> struct impl::Trigger<COUNT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::CountTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Item, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -509,8 +476,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = CountTriggerGameObject;
     };
-    static constexpr int INSTANT_COUNT_TRIGGER = 1811;
-    template<> struct impl::Trigger<INSTANT_COUNT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::InstantCountTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Item, InputType::None, InputType::None, 
             false, false, LabelType::Item,
@@ -518,8 +484,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = CountTriggerGameObject;
     };
-    static constexpr int PICKUP_TRIGGER = 1817;
-    template<> struct impl::Trigger<PICKUP_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::PickupTrigger> {
         static constexpr TriggerInfo info{
             InputType::Item, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Item,
@@ -527,8 +492,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = CountTriggerGameObject;
     };
-    static constexpr int TIME_TRIGGER = 3614;
-    template<> struct impl::Trigger<TIME_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::TimeTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Item, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -536,8 +500,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = TimerTriggerGameObject;
     };
-    static constexpr int TIME_EVENT_TRIGGER = 3615;
-    template<> struct impl::Trigger<TIME_EVENT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::TimeEventTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Item, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -545,8 +508,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = TimerTriggerGameObject;
     };
-    static constexpr int TIME_CONTROL_TRIGGER = 3617;
-    template<> struct impl::Trigger<TIME_CONTROL_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::TimeControlTrigger> {
         static constexpr TriggerInfo info{
             InputType::Item, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -554,8 +516,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = TimerTriggerGameObject;
     };
-    static constexpr int ITEM_EDIT_TRIGGER = 3619;
-    template<> struct impl::Trigger<ITEM_EDIT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ItemEditTrigger> {
         static constexpr TriggerInfo info{
             InputType::Item, InputType::None, InputType::Item, InputType::Item, 
             false, false, LabelType::None,
@@ -564,8 +525,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ItemTriggerGameObject;
         static constexpr auto note = "target item id is target";
     };
-    static constexpr int ITEM_COMP_TRIGGER = 3620;
-    template<> struct impl::Trigger<ITEM_COMP_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ItemCompareTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Item, InputType::Item, 
             false, false, LabelType::None,
@@ -574,8 +534,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ItemTriggerGameObject;
         static constexpr auto note = "true gid is target, false gid is center";
     };
-    static constexpr int ITEM_PERSIST_TRIGGER = 3641;
-    template<> struct impl::Trigger<ITEM_PERSIST_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::PersistentItemSetupTrigger> {
         static constexpr TriggerInfo info{
             InputType::Item, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -583,8 +542,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int RANDOM_TRIGGER = 1912;
-    template<> struct impl::Trigger<RANDOM_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::RandomTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             false, false, LabelType::TargetCenter,
@@ -593,8 +551,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "chance is m_duration (\?\?\?)";
     };
-    static constexpr int ADVANCED_RANDOM_TRIGGER = 2068;
-    template<> struct impl::Trigger<ADVANCED_RANDOM_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::AdvancedRandomTrigger> {
         static constexpr TriggerInfo info{
             InputType::GroupArray, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -602,8 +559,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = RandTriggerGameObject;
     };
-    static constexpr int SEQUENCE_TRIGGER = 3607;
-    template<> struct impl::Trigger<SEQUENCE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SequenceTrigger> {
         static constexpr TriggerInfo info{
             InputType::GroupArray, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -611,8 +567,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = SequenceTriggerGameObject;
     };
-    static constexpr int SPAWN_PARTICLE_TRIGGER = 3608;
-    template<> struct impl::Trigger<SPAWN_PARTICLE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SpawnParticleTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -621,8 +576,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = SpawnParticleGameObject;
         static constexpr auto note = "particle group is target, position group is center";
     };
-    static constexpr int RESET_TRIGGER = 3618;
-    template<> struct impl::Trigger<RESET_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ResetTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -630,8 +584,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int ZOOM_TRIGGER = 1913;
-    template<> struct impl::Trigger<ZOOM_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ZoomCameraTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -639,8 +592,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int STATIC_CAMERA_TRIGGER = 1914;
-    template<> struct impl::Trigger<STATIC_CAMERA_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::StaticCameraTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -649,8 +601,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = CameraTriggerGameObject;
         static constexpr auto note = "target id is center (\?\?\?)";
     };
-    static constexpr int OFFSET_CAMERA_TRIGGER = 1916;
-    template<> struct impl::Trigger<OFFSET_CAMERA_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::OffsetCameraTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -658,8 +609,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = CameraTriggerGameObject;
     };
-    static constexpr int GP_OFFSET_TRIGGER = 2901;
-    template<> struct impl::Trigger<GP_OFFSET_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::GameplayOffsetCameraTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -667,8 +617,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int ROTATE_CAMERA_TRIGGER = 2015;
-    template<> struct impl::Trigger<ROTATE_CAMERA_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::RotateCameraTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -676,8 +625,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = CameraTriggerGameObject;
     };
-    static constexpr int CAMERA_EDGE_TRIGGER = 2062;
-    template<> struct impl::Trigger<CAMERA_EDGE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EdgeCameraTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -685,8 +633,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = CameraTriggerGameObject;
     };
-    static constexpr int CAMERA_MODE_TRIGGER = 2925;
-    template<> struct impl::Trigger<CAMERA_MODE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ModeCameraTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -694,8 +641,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = CameraTriggerGameObject;
     };
-    static constexpr int OLD_REVERSE_TRIGGER = 1917;
-    template<> struct impl::Trigger<OLD_REVERSE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ReverseTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -703,8 +649,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int GAMEPLAY_ROTATE_TRIGGER = 2900;
-    template<> struct impl::Trigger<GAMEPLAY_ROTATE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::GameplayRotationTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Channel, true}, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -712,8 +657,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = RotateGameplayGameObject;
     };
-    static constexpr int SONG_TRIGGER = 1934;
-    template<> struct impl::Trigger<SONG_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SongTrigger> {
         static constexpr TriggerInfo info{
             InputType::SongChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -721,8 +665,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = SongTriggerGameObject;
     };
-    static constexpr int EDIT_SONG_TRIGGER = 3605;
-    template<> struct impl::Trigger<EDIT_SONG_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditSongTrigger> {
         static constexpr TriggerInfo info{
             InputType::SongChannel, InputType::None, InputType::Group, InputType::Group, 
             true, false, LabelType::None,
@@ -731,8 +674,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = SongTriggerGameObject;
         static constexpr auto note = "gid 1 is target, gid 2 is center";
     };
-    static constexpr int SFX_TRIGGER = 3602;
-    template<> struct impl::Trigger<SFX_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SFXTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::SFXUnique, InputType::SFX, 
             false, false, LabelType::None,
@@ -741,8 +683,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = SFXTriggerGameObject;
         static constexpr auto note = "gid 1 is target, gid 2 is center, unique id and sfxgroup are in SFXTriggerGameObject";
     };
-    static constexpr int EDIT_SFX_TRIGGER = 3603;
-    template<> struct impl::Trigger<EDIT_SFX_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditSFXTrigger> {
         static constexpr TriggerInfo info{
             InputType::SFXUnique, InputType::SFX, InputType::Group, InputType::Group, 
             true, false, LabelType::None,
@@ -751,8 +692,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = SFXTriggerGameObject;
         static constexpr auto note = "gid 1 is target, gid 2 is center, unique id, group id, and sfxgroup are in SFXTriggerGameObject";
     };
-    static constexpr int EVENT_TRIGGER = 3604;
-    template<> struct impl::Trigger<EVENT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EventTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -760,8 +700,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EventLinkTrigger;
     };
-    static constexpr int TIMEWARP_TRIGGER = 1935;
-    template<> struct impl::Trigger<TIMEWARP_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::TimeWarpTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, false, LabelType::None,
@@ -769,8 +708,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int EDIT_MG_TRIGGER = 2999;
-    template<> struct impl::Trigger<EDIT_MG_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditMiddlegroundTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -778,8 +716,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int BG_SPEED_TRIGGER = 3606;
-    template<> struct impl::Trigger<BG_SPEED_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::BackgroundSpeedTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -787,8 +724,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int MG_SPEED_TRIGGER = 3612;
-    template<> struct impl::Trigger<MG_SPEED_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::MiddlegroundSpeedTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -796,8 +732,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int COUNTER_LABEL = 1615;
-    template<> struct impl::Trigger<COUNTER_LABEL> {
+    template<> struct impl::Trigger<ObjectID::CounterLabel> {
         static constexpr TriggerInfo info{
             InputType::Item, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Item,
@@ -806,8 +741,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int UI_TRIGGER = 3613;
-    template<> struct impl::Trigger<UI_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::UITrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -816,8 +750,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = UISettingsGameObject;
         static constexpr auto note = "gid is target, ui target is center";
     };
-    static constexpr int LINK_VISIBLE_TRIGGER = 3662;
-    template<> struct impl::Trigger<LINK_VISIBLE_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::LinkVisibleTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -825,8 +758,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int COLLISION_TRIGGER = 1815;
-    template<> struct impl::Trigger<COLLISION_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::CollisionTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::Collision, InputType::Collision, 
             false, false, LabelType::Target,
@@ -835,8 +767,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "block a is itemid, lock b is itemid2";
     };
-    static constexpr int INSTANT_COLLISION_TRIGGER = 3609;
-    template<> struct impl::Trigger<INSTANT_COLLISION_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::InstantCollisionTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::Collision, InputType::Collision, 
             false, false, LabelType::Target,
@@ -845,8 +776,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "block a is itemid, lock b is itemid2, true gid is target, false gid is center";
     };
-    static constexpr int COLLISION_STATE_BLOCK = 3640;
-    template<> struct impl::Trigger<COLLISION_STATE_BLOCK> {
+    template<> struct impl::Trigger<ObjectID::CollisionStateBlock> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             false, false, LabelType::TargetCenter,
@@ -855,8 +785,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int COLLISION_BLOCK = 1816;
-    template<> struct impl::Trigger<COLLISION_BLOCK> {
+    template<> struct impl::Trigger<ObjectID::CollisionBlock> {
         static constexpr TriggerInfo info{
             InputType::Collision, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Collision,
@@ -866,8 +795,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EffectGameObject;
         static constexpr auto note = "block id is itemid";
     };
-    static constexpr int TOGGLE_BLOCK = 3643;
-    template<> struct impl::Trigger<TOGGLE_BLOCK> {
+    template<> struct impl::Trigger<ObjectID::PlayerTouchToggleBlock> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -876,8 +804,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int ON_DEATH_TRIGGER = 1812;
-    template<> struct impl::Trigger<ON_DEATH_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::OnDeathTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::Target,
@@ -885,8 +812,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int DISABLE_TRAIL_TRIGGER = 33;
-    template<> struct impl::Trigger<DISABLE_TRAIL_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::DisableGhostTrail> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -894,8 +820,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int ENABLE_TRAIL_TRIGGER = 32;
-    template<> struct impl::Trigger<ENABLE_TRAIL_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EnableGhostTrail> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -903,8 +828,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int SHOW_PLAYER_TRIGGER = 1613;
-    template<> struct impl::Trigger<SHOW_PLAYER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ShowPlayerTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -912,8 +836,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int HIDE_PLAYER_TRIGGER = 1612;
-    template<> struct impl::Trigger<HIDE_PLAYER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::HidePlayerTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -921,8 +844,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int BG_EFFECT_ON_TRIGGER = 1818;
-    template<> struct impl::Trigger<BG_EFFECT_ON_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::BackgroundEffectOnTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -930,8 +852,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int BG_EFFECT_OFF_TRIGGER = 1819;
-    template<> struct impl::Trigger<BG_EFFECT_OFF_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::BackgroundEffectOffTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -939,8 +860,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int END_TRIGGER = 3600;
-    template<> struct impl::Trigger<END_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EndTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Group, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -949,8 +869,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = EndTriggerGameObject;
         static constexpr auto note = "spawn id is target, target pos is center";
     };
-    static constexpr int PLAYER_CONTROL_TRIGGER = 1932;
-    template<> struct impl::Trigger<PLAYER_CONTROL_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::PlayerControlTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -958,8 +877,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = PlayerControlGameObject;
     };
-    static constexpr int OPTIONS_TRIGGER = 2899;
-    template<> struct impl::Trigger<OPTIONS_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::OptionsTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -967,8 +885,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = GameOptionsTrigger;
     };
-    static constexpr int GRADIENT_TRIGGER = 2903;
-    template<> struct impl::Trigger<GRADIENT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::GradientTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::Gradient, InputType::None, 
             false, false, LabelType::None,
@@ -976,8 +893,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = GradientTriggerObject;
     };
-    static constexpr int GRAVITY_TRIGGER = 2066;
-    template<> struct impl::Trigger<GRAVITY_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::GravityTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -985,8 +901,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EffectGameObject;
     };
-    static constexpr int TELEPORT_TRIGGER = 3022;
-    template<> struct impl::Trigger<TELEPORT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::TeleportTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -994,8 +909,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = TeleportPortalObject;
     };
-    static constexpr int SHADER_TRIGGER = 2904;
-    template<> struct impl::Trigger<SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1003,8 +917,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = ShaderGameObject;
     };
-    static constexpr int SHOCK_WAVE_SHADER_TRIGGER = 2905;
-    template<> struct impl::Trigger<SHOCK_WAVE_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ShockWaveShaderTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, true}, InputType::None, InputType::None, InputType::None, 
             true, false, LabelType::None,
@@ -1013,8 +926,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "center id (which btw appears when u click target) is target, fadetime is ShaderGameObject fade in";
     };
-    static constexpr int SHOCK_LINE_SHADER_TRIGGER = 2907;
-    template<> struct impl::Trigger<SHOCK_LINE_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ShockLineShaderTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, true}, InputType::None, InputType::None, InputType::None, 
             true, false, LabelType::None,
@@ -1023,8 +935,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "center id (which btw appears when u click target) is target, fadetime is ShaderGameObject fade in";
     };
-    static constexpr int GLITCH_SHADER_TRIGGER = 2909;
-    template<> struct impl::Trigger<GLITCH_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::GlitchShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, false, LabelType::None,
@@ -1033,8 +944,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int CHROMATIC_SHADER_TRIGGER = 2910;
-    template<> struct impl::Trigger<CHROMATIC_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ChromaticAberrationShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1043,8 +953,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int CHROMATIC_GLITCH_SHADER_TRIGGER = 2911;
-    template<> struct impl::Trigger<CHROMATIC_GLITCH_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ChromaticGlitchShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1053,8 +962,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int PIXELATE_SHADER_TRIGGER = 2912;
-    template<> struct impl::Trigger<PIXELATE_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::PixelateShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1063,8 +971,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int LENS_CIRCLE_SHADER_TRIGGER = 2913;
-    template<> struct impl::Trigger<LENS_CIRCLE_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::LensCircleShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Color, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1073,8 +980,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "center id is target, fadetime is ShaderGameObject fade in";
     };
-    static constexpr int RADIAL_BLUR_SHADER_TRIGGER = 2914;
-    template<> struct impl::Trigger<RADIAL_BLUR_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::RadialBlurShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Color, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1083,8 +989,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "center id (which btw appears when u click target) is target, fadetime is ShaderGameObject fade in";
     };
-    static constexpr int MOTION_BLUR_SHADER_TRIGGER = 2915;
-    template<> struct impl::Trigger<MOTION_BLUR_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::MotionBlurShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::Group, InputType::Color, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1093,8 +998,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int BULGE_SHADER_TRIGGER = 2916;
-    template<> struct impl::Trigger<BULGE_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::BulgeShaderTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, true}, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1103,8 +1007,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "center id (which btw appears when u click target) is target, fadetime is ShaderGameObject fade in";
     };
-    static constexpr int PINCH_SHADER_TRIGGER = 2917;
-    template<> struct impl::Trigger<PINCH_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::PinchShaderTrigger> {
         static constexpr TriggerInfo info{
             {InputType::Group, true}, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1113,8 +1016,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "center id (which btw appears when u click target) is target, fadetime is ShaderGameObject fade in";
     };
-    static constexpr int GRAY_SCALE_SHADER_TRIGGER = 2919;
-    template<> struct impl::Trigger<GRAY_SCALE_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::GrayscaleShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::Color, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1123,8 +1025,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int SEPIA_SHADER_TRIGGER = 2920;
-    template<> struct impl::Trigger<SEPIA_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SepiaShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1133,8 +1034,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int INVERT_COLOR_SHADER_TRIGGER = 2921;
-    template<> struct impl::Trigger<INVERT_COLOR_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::InvertColorTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1143,8 +1043,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int HUE_SHADER_TRIGGER = 2922;
-    template<> struct impl::Trigger<HUE_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::HueShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1153,8 +1052,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int EDIT_COLOR_SHADER_TRIGGER = 2923;
-    template<> struct impl::Trigger<EDIT_COLOR_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EditColorShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1163,8 +1061,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int SPLIT_SCREEN_SHADER_TRIGGER = 2924;
-    template<> struct impl::Trigger<SPLIT_SCREEN_SHADER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SplitScreenShaderTrigger> {
         static constexpr TriggerInfo info{
             InputType::None, InputType::None, InputType::None, InputType::None, 
             true, true, LabelType::None,
@@ -1173,8 +1070,7 @@ namespace nwo5::editor::trigger {
         using TriggerType = ShaderGameObject;
         static constexpr auto note = "fadetime is ShaderGameObject fade in";
     };
-    static constexpr int OLD_NO_ENTER_EFFECT_TRIGGER = 22;
-    template<> struct impl::Trigger<OLD_NO_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::NoEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1182,8 +1078,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int FADE_TOP_ENTER_EFFECT_TRIGGER = 24;
-    template<> struct impl::Trigger<FADE_TOP_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::FadeTopEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1191,8 +1086,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int FADE_BOTTOM_ENTER_EFFECT_TRIGGER = 23;
-    template<> struct impl::Trigger<FADE_BOTTOM_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::FadeBottomEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1200,8 +1094,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int FADE_LEFT_ENTER_EFFECT_TRIGGER = 25;
-    template<> struct impl::Trigger<FADE_LEFT_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::FadeLeftEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1209,8 +1102,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int FADE_RIGHT_ENTER_EFFECT_TRIGGER = 26;
-    template<> struct impl::Trigger<FADE_RIGHT_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::FadeRightEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1218,8 +1110,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int SMALL_TO_BIG_ENTER_EFFECT_TRIGGER = 27;
-    template<> struct impl::Trigger<SMALL_TO_BIG_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::SmallToBigEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1227,8 +1118,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int BIG_TO_SMALL_ENTER_EFFECT_TRIGGER = 28;
-    template<> struct impl::Trigger<BIG_TO_SMALL_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::BigToSmallEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1236,8 +1126,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int CHAOTIC_ENTER_EFFECT_TRIGGER = 55;
-    template<> struct impl::Trigger<CHAOTIC_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::ChaoticEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1245,8 +1134,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int HALVE_LEFT_ENTER_EFFECT_TRIGGER = 56;
-    template<> struct impl::Trigger<HALVE_LEFT_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::HalveLeftEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1254,8 +1142,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int HALVE_RIGHT_ENTER_EFFECT_TRIGGER = 57;
-    template<> struct impl::Trigger<HALVE_RIGHT_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::HalveRightEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1263,8 +1150,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int HALVE_ENTER_EFFECT_TRIGGER = 58;
-    template<> struct impl::Trigger<HALVE_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::HalveEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1272,8 +1158,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int INVERSE_HALVE_ENTER_EFFECT_TRIGGER = 59;
-    template<> struct impl::Trigger<INVERSE_HALVE_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::InverseHalveEnterEffect> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1281,8 +1166,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int NO_ENTER_EFFECT_TRIGGER = 1915;
-    template<> struct impl::Trigger<NO_ENTER_EFFECT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::NoEnterEffectTrigger> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1290,8 +1174,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };  
-    static constexpr int MOVE_ENTER_TRIGGER = 3017;
-    template<> struct impl::Trigger<MOVE_ENTER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EnterMoveTrigger> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -1299,8 +1182,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int ROTATE_ENTER_TRIGGER = 3018;
-    template<> struct impl::Trigger<ROTATE_ENTER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EnterRotateTrigger> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -1308,8 +1190,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int SCALE_ENTER_TRIGGER = 3019;
-    template<> struct impl::Trigger<SCALE_ENTER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EnterScaleTrigger> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -1317,8 +1198,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int FADE_ENTER_TRIGGER = 3020;
-    template<> struct impl::Trigger<FADE_ENTER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EnterFadeTrigger> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -1326,8 +1206,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int TINT_ENTER_TRIGGER = 3021;
-    template<> struct impl::Trigger<TINT_ENTER_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EnterTintTrigger> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::None, InputType::Effect, InputType::None, 
             false, true, LabelType::None,
@@ -1335,8 +1214,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int ENTER_STOP_TRIGGER = 3023;
-    template<> struct impl::Trigger<ENTER_STOP_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::EnterStopTrigger> {
         static constexpr TriggerInfo info{
             InputType::EnterChannel, InputType::Effect, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1344,8 +1222,7 @@ namespace nwo5::editor::trigger {
         };
         using TriggerType = EnterEffectObject;
     };
-    static constexpr int PLATFORMER_PERCENT_TRIGGER = 3663;
-    template<> struct impl::Trigger<PLATFORMER_PERCENT_TRIGGER> {
+    template<> struct impl::Trigger<ObjectID::PercentTrigger> {
         static constexpr TriggerInfo info{
             InputType::Item, InputType::None, InputType::None, InputType::None, 
             false, false, LabelType::None,
@@ -1360,129 +1237,129 @@ namespace nwo5::editor::trigger {
         constexpr auto createTriggerInfoArray() {
             std::array<TriggerInfo, nwo5::editor::constants::MAX_OBJECT_ID + 1> arr;
 
-            arr[COLOR_TRIGGER] = Info<COLOR_TRIGGER>; 
-            arr[MOVE_TRIGGER] = Info<MOVE_TRIGGER>; 
-            arr[STOP_TRIGGER] = Info<STOP_TRIGGER>;
-            arr[PULSE_TRIGGER] = Info<PULSE_TRIGGER>; 
-            arr[ALPHA_TRIGGER] = Info<ALPHA_TRIGGER>; 
-            arr[TOGGLE_TRIGGER] = Info<TOGGLE_TRIGGER>;
-            arr[SPAWN_TRIGGER] = Info<SPAWN_TRIGGER>; 
-            arr[ROTATE_TRIGGER] = Info<ROTATE_TRIGGER>; 
-            arr[SCALE_TRIGGER] = Info<SCALE_TRIGGER>;
-            arr[FOLLOW_TRIGGER] = Info<FOLLOW_TRIGGER>; 
-            arr[SHAKE_TRIGGER] = Info<SHAKE_TRIGGER>; 
-            arr[ANIMATION_TRIGGER] = Info<ANIMATION_TRIGGER>;
-            arr[KEYFRAME_TRIGGER] = Info<KEYFRAME_TRIGGER>; 
-            arr[FOLLOW_PLAYER_Y_TRIGGER] = Info<FOLLOW_PLAYER_Y_TRIGGER>; 
-            arr[ADVANCED_FOLLOW_TRIGGER] = Info<ADVANCED_FOLLOW_TRIGGER>;
-            arr[EDIT_ADVANCED_FOLLOW_TRIGGER] = Info<EDIT_ADVANCED_FOLLOW_TRIGGER>; 
-            arr[RETARGET_ADVANCED_FOLLOW_TRIGGER] = Info<RETARGET_ADVANCED_FOLLOW_TRIGGER>; 
-            arr[AREA_MOVE_TRIGGER] = Info<AREA_MOVE_TRIGGER>;
-            arr[AREA_ROTATE_TRIGGER] = Info<AREA_ROTATE_TRIGGER>; 
-            arr[AREA_SCALE_TRIGGER] = Info<AREA_SCALE_TRIGGER>; 
-            arr[AREA_FADE_TRIGGER] = Info<AREA_FADE_TRIGGER>;
-            arr[AREA_TINT_TRIGGER] = Info<AREA_TINT_TRIGGER>; 
-            arr[EDIT_AREA_MOVE_TRIGGER] = Info<EDIT_AREA_MOVE_TRIGGER>; 
-            arr[EDIT_AREA_ROTATE_TRIGGER] = Info<EDIT_AREA_ROTATE_TRIGGER>;
-            arr[EDIT_AREA_SCALE_TRIGGER] = Info<EDIT_AREA_SCALE_TRIGGER>; 
-            arr[EDIT_AREA_FADE_TRIGGER] = Info<EDIT_AREA_FADE_TRIGGER>; 
-            arr[EDIT_AREA_TINT_TRIGGER] = Info<EDIT_AREA_TINT_TRIGGER>;
-            arr[AREA_STOP_TRIGGER] = Info<AREA_STOP_TRIGGER>; 
-            arr[BG_TRIGGER] = Info<BG_TRIGGER>; 
-            arr[GROUND_TRIGGER] = Info<GROUND_TRIGGER>;
-            arr[MG_TRIGGER] = Info<MG_TRIGGER>; 
-            arr[TOUCH_TRIGGER] = Info<TOUCH_TRIGGER>; 
-            arr[COUNT_TRIGGER] = Info<COUNT_TRIGGER>;
-            arr[INSTANT_COUNT_TRIGGER] = Info<INSTANT_COUNT_TRIGGER>; 
-            arr[PICKUP_TRIGGER] = Info<PICKUP_TRIGGER>; 
-            arr[TIME_TRIGGER] = Info<TIME_TRIGGER>;
-            arr[TIME_EVENT_TRIGGER] = Info<TIME_EVENT_TRIGGER>; 
-            arr[TIME_CONTROL_TRIGGER] = Info<TIME_CONTROL_TRIGGER>; 
-            arr[ITEM_EDIT_TRIGGER] = Info<ITEM_EDIT_TRIGGER>;
-            arr[ITEM_COMP_TRIGGER] = Info<ITEM_COMP_TRIGGER>; 
-            arr[ITEM_PERSIST_TRIGGER] = Info<ITEM_PERSIST_TRIGGER>; 
-            arr[RANDOM_TRIGGER] = Info<RANDOM_TRIGGER>;
-            arr[ADVANCED_RANDOM_TRIGGER] = Info<ADVANCED_RANDOM_TRIGGER>; 
-            arr[SEQUENCE_TRIGGER] = Info<SEQUENCE_TRIGGER>; 
-            arr[SPAWN_PARTICLE_TRIGGER] = Info<SPAWN_PARTICLE_TRIGGER>;
-            arr[RESET_TRIGGER] = Info<RESET_TRIGGER>; 
-            arr[ZOOM_TRIGGER] = Info<ZOOM_TRIGGER>; 
-            arr[STATIC_CAMERA_TRIGGER] = Info<STATIC_CAMERA_TRIGGER>;
-            arr[OFFSET_CAMERA_TRIGGER] = Info<OFFSET_CAMERA_TRIGGER>; 
-            arr[GP_OFFSET_TRIGGER] = Info<GP_OFFSET_TRIGGER>; 
-            arr[ROTATE_CAMERA_TRIGGER] = Info<ROTATE_CAMERA_TRIGGER>;
-            arr[CAMERA_EDGE_TRIGGER] = Info<CAMERA_EDGE_TRIGGER>;
-            arr[CAMERA_MODE_TRIGGER] = Info<CAMERA_MODE_TRIGGER>;
-            arr[OLD_REVERSE_TRIGGER] = Info<OLD_REVERSE_TRIGGER>;
-            arr[GAMEPLAY_ROTATE_TRIGGER] = Info<GAMEPLAY_ROTATE_TRIGGER>;
-            arr[SONG_TRIGGER] = Info<SONG_TRIGGER>;
-            arr[EDIT_SONG_TRIGGER] = Info<EDIT_SONG_TRIGGER>;
-            arr[SFX_TRIGGER] = Info<SFX_TRIGGER>;
-            arr[EDIT_SFX_TRIGGER] = Info<EDIT_SFX_TRIGGER>;
-            arr[EVENT_TRIGGER] = Info<EVENT_TRIGGER>;
-            arr[TIMEWARP_TRIGGER] = Info<TIMEWARP_TRIGGER>;
-            arr[EDIT_MG_TRIGGER] = Info<EDIT_MG_TRIGGER>;
-            arr[BG_SPEED_TRIGGER] = Info<BG_SPEED_TRIGGER>;
-            arr[MG_SPEED_TRIGGER] = Info<MG_SPEED_TRIGGER>;
-            arr[COUNTER_LABEL] = Info<COUNTER_LABEL>;
-            arr[UI_TRIGGER] = Info<UI_TRIGGER>;
-            arr[LINK_VISIBLE_TRIGGER] = Info<LINK_VISIBLE_TRIGGER>;
-            arr[COLLISION_TRIGGER] = Info<COLLISION_TRIGGER>;
-            arr[INSTANT_COLLISION_TRIGGER] = Info<INSTANT_COLLISION_TRIGGER>;
-            arr[COLLISION_STATE_BLOCK] = Info<COLLISION_STATE_BLOCK>;
-            arr[COLLISION_BLOCK] = Info<COLLISION_BLOCK>;
-            arr[TOGGLE_BLOCK] = Info<TOGGLE_BLOCK>;
-            arr[ON_DEATH_TRIGGER] = Info<ON_DEATH_TRIGGER>;
-            arr[DISABLE_TRAIL_TRIGGER] = Info<DISABLE_TRAIL_TRIGGER>;
-            arr[ENABLE_TRAIL_TRIGGER] = Info<ENABLE_TRAIL_TRIGGER>;
-            arr[SHOW_PLAYER_TRIGGER] = Info<SHOW_PLAYER_TRIGGER>;
-            arr[HIDE_PLAYER_TRIGGER] = Info<HIDE_PLAYER_TRIGGER>;
-            arr[BG_EFFECT_ON_TRIGGER] = Info<BG_EFFECT_ON_TRIGGER>;
-            arr[BG_EFFECT_OFF_TRIGGER] = Info<BG_EFFECT_OFF_TRIGGER>;
-            arr[END_TRIGGER] = Info<END_TRIGGER>;
-            arr[PLAYER_CONTROL_TRIGGER] = Info<PLAYER_CONTROL_TRIGGER>;
-            arr[OPTIONS_TRIGGER] = Info<OPTIONS_TRIGGER>;
-            arr[GRADIENT_TRIGGER] = Info<GRADIENT_TRIGGER>;
-            arr[GRAVITY_TRIGGER] = Info<GRAVITY_TRIGGER>;
-            arr[TELEPORT_TRIGGER] = Info<TELEPORT_TRIGGER>;
-            arr[SHADER_TRIGGER] = Info<SHADER_TRIGGER>;
-            arr[SHOCK_WAVE_SHADER_TRIGGER] = Info<SHOCK_WAVE_SHADER_TRIGGER>;
-            arr[SHOCK_LINE_SHADER_TRIGGER] = Info<SHOCK_LINE_SHADER_TRIGGER>;
-            arr[GLITCH_SHADER_TRIGGER] = Info<GLITCH_SHADER_TRIGGER>;
-            arr[CHROMATIC_SHADER_TRIGGER] = Info<CHROMATIC_SHADER_TRIGGER>;
-            arr[CHROMATIC_GLITCH_SHADER_TRIGGER] = Info<CHROMATIC_GLITCH_SHADER_TRIGGER>;
-            arr[PIXELATE_SHADER_TRIGGER] = Info<PIXELATE_SHADER_TRIGGER>;
-            arr[LENS_CIRCLE_SHADER_TRIGGER] = Info<LENS_CIRCLE_SHADER_TRIGGER>;
-            arr[RADIAL_BLUR_SHADER_TRIGGER] = Info<RADIAL_BLUR_SHADER_TRIGGER>;
-            arr[MOTION_BLUR_SHADER_TRIGGER] = Info<MOTION_BLUR_SHADER_TRIGGER>;
-            arr[BULGE_SHADER_TRIGGER] = Info<BULGE_SHADER_TRIGGER>;
-            arr[PINCH_SHADER_TRIGGER] = Info<PINCH_SHADER_TRIGGER>;
-            arr[GRAY_SCALE_SHADER_TRIGGER] = Info<GRAY_SCALE_SHADER_TRIGGER>;
-            arr[SEPIA_SHADER_TRIGGER] = Info<SEPIA_SHADER_TRIGGER>;
-            arr[INVERT_COLOR_SHADER_TRIGGER] = Info<INVERT_COLOR_SHADER_TRIGGER>;
-            arr[HUE_SHADER_TRIGGER] = Info<HUE_SHADER_TRIGGER>;
-            arr[EDIT_COLOR_SHADER_TRIGGER] = Info<EDIT_COLOR_SHADER_TRIGGER>;
-            arr[SPLIT_SCREEN_SHADER_TRIGGER] = Info<SPLIT_SCREEN_SHADER_TRIGGER>;
-            arr[OLD_NO_ENTER_EFFECT_TRIGGER] = Info<OLD_NO_ENTER_EFFECT_TRIGGER>;
-            arr[FADE_TOP_ENTER_EFFECT_TRIGGER] = Info<FADE_TOP_ENTER_EFFECT_TRIGGER>;
-            arr[FADE_BOTTOM_ENTER_EFFECT_TRIGGER] = Info<FADE_BOTTOM_ENTER_EFFECT_TRIGGER>;
-            arr[FADE_LEFT_ENTER_EFFECT_TRIGGER] = Info<FADE_LEFT_ENTER_EFFECT_TRIGGER>;
-            arr[FADE_RIGHT_ENTER_EFFECT_TRIGGER] = Info<FADE_RIGHT_ENTER_EFFECT_TRIGGER>;
-            arr[SMALL_TO_BIG_ENTER_EFFECT_TRIGGER] = Info<SMALL_TO_BIG_ENTER_EFFECT_TRIGGER>;
-            arr[BIG_TO_SMALL_ENTER_EFFECT_TRIGGER] = Info<BIG_TO_SMALL_ENTER_EFFECT_TRIGGER>;
-            arr[CHAOTIC_ENTER_EFFECT_TRIGGER] = Info<CHAOTIC_ENTER_EFFECT_TRIGGER>;
-            arr[HALVE_LEFT_ENTER_EFFECT_TRIGGER] = Info<HALVE_LEFT_ENTER_EFFECT_TRIGGER>;
-            arr[HALVE_RIGHT_ENTER_EFFECT_TRIGGER] = Info<HALVE_RIGHT_ENTER_EFFECT_TRIGGER>;
-            arr[HALVE_ENTER_EFFECT_TRIGGER] = Info<HALVE_ENTER_EFFECT_TRIGGER>;
-            arr[INVERSE_HALVE_ENTER_EFFECT_TRIGGER] = Info<INVERSE_HALVE_ENTER_EFFECT_TRIGGER>;
-            arr[NO_ENTER_EFFECT_TRIGGER] = Info<NO_ENTER_EFFECT_TRIGGER>;
-            arr[MOVE_ENTER_TRIGGER] = Info<MOVE_ENTER_TRIGGER>;
-            arr[ROTATE_ENTER_TRIGGER] = Info<ROTATE_ENTER_TRIGGER>;
-            arr[SCALE_ENTER_TRIGGER] = Info<SCALE_ENTER_TRIGGER>;
-            arr[FADE_ENTER_TRIGGER] = Info<FADE_ENTER_TRIGGER>;
-            arr[TINT_ENTER_TRIGGER] = Info<TINT_ENTER_TRIGGER>;
-            arr[ENTER_STOP_TRIGGER] = Info<ENTER_STOP_TRIGGER>;
-            arr[PLATFORMER_PERCENT_TRIGGER] = Info<PLATFORMER_PERCENT_TRIGGER>;
+            arr[ObjectID::ColorTrigger] = Info<ObjectID::ColorTrigger>;
+            arr[ObjectID::MoveTrigger] = Info<ObjectID::MoveTrigger>;
+            arr[ObjectID::StopTrigger] = Info<ObjectID::StopTrigger>;
+            arr[ObjectID::PulseTrigger] = Info<ObjectID::PulseTrigger>;
+            arr[ObjectID::AlphaTrigger] = Info<ObjectID::AlphaTrigger>;
+            arr[ObjectID::ToggleTrigger] = Info<ObjectID::ToggleTrigger>;
+            arr[ObjectID::SpawnTrigger] = Info<ObjectID::SpawnTrigger>;
+            arr[ObjectID::RotateTrigger] = Info<ObjectID::RotateTrigger>;
+            arr[ObjectID::ScaleTrigger] = Info<ObjectID::ScaleTrigger>;
+            arr[ObjectID::FollowTrigger] = Info<ObjectID::FollowTrigger>;
+            arr[ObjectID::ShakeTrigger] = Info<ObjectID::ShakeTrigger>;
+            arr[ObjectID::AnimateTrigger] = Info<ObjectID::AnimateTrigger>;
+            arr[ObjectID::KeyframeAnimationTrigger] = Info<ObjectID::KeyframeAnimationTrigger>;
+            arr[ObjectID::FollowPlayerYTrigger] = Info<ObjectID::FollowPlayerYTrigger>;
+            arr[ObjectID::AdvancedFollowTrigger] = Info<ObjectID::AdvancedFollowTrigger>;
+            arr[ObjectID::EditAdvancedFollowTrigger] = Info<ObjectID::EditAdvancedFollowTrigger>;
+            arr[ObjectID::ReTargetAdvancedFollowTrigger] = Info<ObjectID::ReTargetAdvancedFollowTrigger>;
+            arr[ObjectID::AreaMoveTrigger] = Info<ObjectID::AreaMoveTrigger>;
+            arr[ObjectID::AreaRotateTrigger] = Info<ObjectID::AreaRotateTrigger>;
+            arr[ObjectID::AreaScaleTrigger] = Info<ObjectID::AreaScaleTrigger>;
+            arr[ObjectID::AreaFadeTrigger] = Info<ObjectID::AreaFadeTrigger>;
+            arr[ObjectID::AreaTintTrigger] = Info<ObjectID::AreaTintTrigger>;
+            arr[ObjectID::EditAreaMoveTrigger] = Info<ObjectID::EditAreaMoveTrigger>;
+            arr[ObjectID::EditAreaRotateTrigger] = Info<ObjectID::EditAreaRotateTrigger>;
+            arr[ObjectID::EditAreaScaleTrigger] = Info<ObjectID::EditAreaScaleTrigger>;
+            arr[ObjectID::EditAreaFadeTrigger] = Info<ObjectID::EditAreaFadeTrigger>;
+            arr[ObjectID::EditAreaTintTrigger] = Info<ObjectID::EditAreaTintTrigger>;
+            arr[ObjectID::AreaStopTrigger] = Info<ObjectID::AreaStopTrigger>;
+            arr[ObjectID::ChangeBackgroundTrigger] = Info<ObjectID::ChangeBackgroundTrigger>;
+            arr[ObjectID::ChangeGroundTrigger] = Info<ObjectID::ChangeGroundTrigger>;
+            arr[ObjectID::ChangeMiddlegroundTrigger] = Info<ObjectID::ChangeMiddlegroundTrigger>;
+            arr[ObjectID::TouchTrigger] = Info<ObjectID::TouchTrigger>;
+            arr[ObjectID::CountTrigger] = Info<ObjectID::CountTrigger>;
+            arr[ObjectID::InstantCountTrigger] = Info<ObjectID::InstantCountTrigger>;
+            arr[ObjectID::PickupTrigger] = Info<ObjectID::PickupTrigger>;
+            arr[ObjectID::TimeTrigger] = Info<ObjectID::TimeTrigger>;
+            arr[ObjectID::TimeEventTrigger] = Info<ObjectID::TimeEventTrigger>;
+            arr[ObjectID::TimeControlTrigger] = Info<ObjectID::TimeControlTrigger>;
+            arr[ObjectID::ItemEditTrigger] = Info<ObjectID::ItemEditTrigger>;
+            arr[ObjectID::ItemCompareTrigger] = Info<ObjectID::ItemCompareTrigger>;
+            arr[ObjectID::PersistentItemSetupTrigger] = Info<ObjectID::PersistentItemSetupTrigger>;
+            arr[ObjectID::RandomTrigger] = Info<ObjectID::RandomTrigger>;
+            arr[ObjectID::AdvancedRandomTrigger] = Info<ObjectID::AdvancedRandomTrigger>;
+            arr[ObjectID::SequenceTrigger] = Info<ObjectID::SequenceTrigger>;
+            arr[ObjectID::SpawnParticleTrigger] = Info<ObjectID::SpawnParticleTrigger>;
+            arr[ObjectID::ResetTrigger] = Info<ObjectID::ResetTrigger>;
+            arr[ObjectID::ZoomCameraTrigger] = Info<ObjectID::ZoomCameraTrigger>;
+            arr[ObjectID::StaticCameraTrigger] = Info<ObjectID::StaticCameraTrigger>;
+            arr[ObjectID::OffsetCameraTrigger] = Info<ObjectID::OffsetCameraTrigger>;
+            arr[ObjectID::GameplayOffsetCameraTrigger] = Info<ObjectID::GameplayOffsetCameraTrigger>;
+            arr[ObjectID::RotateCameraTrigger] = Info<ObjectID::RotateCameraTrigger>;
+            arr[ObjectID::EdgeCameraTrigger] = Info<ObjectID::EdgeCameraTrigger>;
+            arr[ObjectID::ModeCameraTrigger] = Info<ObjectID::ModeCameraTrigger>;
+            arr[ObjectID::ReverseTrigger] = Info<ObjectID::ReverseTrigger>;
+            arr[ObjectID::GameplayRotationTrigger] = Info<ObjectID::GameplayRotationTrigger>;
+            arr[ObjectID::SongTrigger] = Info<ObjectID::SongTrigger>;
+            arr[ObjectID::EditSongTrigger] = Info<ObjectID::EditSongTrigger>;
+            arr[ObjectID::SFXTrigger] = Info<ObjectID::SFXTrigger>;
+            arr[ObjectID::EditSFXTrigger] = Info<ObjectID::EditSFXTrigger>;
+            arr[ObjectID::EventTrigger] = Info<ObjectID::EventTrigger>;
+            arr[ObjectID::TimeWarpTrigger] = Info<ObjectID::TimeWarpTrigger>;
+            arr[ObjectID::EditMiddlegroundTrigger] = Info<ObjectID::EditMiddlegroundTrigger>;
+            arr[ObjectID::BackgroundSpeedTrigger] = Info<ObjectID::BackgroundSpeedTrigger>;
+            arr[ObjectID::MiddlegroundSpeedTrigger] = Info<ObjectID::MiddlegroundSpeedTrigger>;
+            arr[ObjectID::CounterLabel] = Info<ObjectID::CounterLabel>;
+            arr[ObjectID::UITrigger] = Info<ObjectID::UITrigger>;
+            arr[ObjectID::LinkVisibleTrigger] = Info<ObjectID::LinkVisibleTrigger>;
+            arr[ObjectID::CollisionTrigger] = Info<ObjectID::CollisionTrigger>;
+            arr[ObjectID::InstantCollisionTrigger] = Info<ObjectID::InstantCollisionTrigger>;
+            arr[ObjectID::CollisionStateBlock] = Info<ObjectID::CollisionStateBlock>;
+            arr[ObjectID::CollisionBlock] = Info<ObjectID::CollisionBlock>;
+            arr[ObjectID::PlayerTouchToggleBlock] = Info<ObjectID::PlayerTouchToggleBlock>;
+            arr[ObjectID::OnDeathTrigger] = Info<ObjectID::OnDeathTrigger>;
+            arr[ObjectID::DisableGhostTrail] = Info<ObjectID::DisableGhostTrail>;
+            arr[ObjectID::EnableGhostTrail] = Info<ObjectID::EnableGhostTrail>;
+            arr[ObjectID::ShowPlayerTrigger] = Info<ObjectID::ShowPlayerTrigger>;
+            arr[ObjectID::HidePlayerTrigger] = Info<ObjectID::HidePlayerTrigger>;
+            arr[ObjectID::BackgroundEffectOnTrigger] = Info<ObjectID::BackgroundEffectOnTrigger>;
+            arr[ObjectID::BackgroundEffectOffTrigger] = Info<ObjectID::BackgroundEffectOffTrigger>;
+            arr[ObjectID::EndTrigger] = Info<ObjectID::EndTrigger>;
+            arr[ObjectID::PlayerControlTrigger] = Info<ObjectID::PlayerControlTrigger>;
+            arr[ObjectID::OptionsTrigger] = Info<ObjectID::OptionsTrigger>;
+            arr[ObjectID::GradientTrigger] = Info<ObjectID::GradientTrigger>;
+            arr[ObjectID::GravityTrigger] = Info<ObjectID::GravityTrigger>;
+            arr[ObjectID::TeleportTrigger] = Info<ObjectID::TeleportTrigger>;
+            arr[ObjectID::ShaderTrigger] = Info<ObjectID::ShaderTrigger>;
+            arr[ObjectID::ShockWaveShaderTrigger] = Info<ObjectID::ShockWaveShaderTrigger>;
+            arr[ObjectID::ShockLineShaderTrigger] = Info<ObjectID::ShockLineShaderTrigger>;
+            arr[ObjectID::GlitchShaderTrigger] = Info<ObjectID::GlitchShaderTrigger>;
+            arr[ObjectID::ChromaticAberrationShaderTrigger] = Info<ObjectID::ChromaticAberrationShaderTrigger>;
+            arr[ObjectID::ChromaticGlitchShaderTrigger] = Info<ObjectID::ChromaticGlitchShaderTrigger>;
+            arr[ObjectID::PixelateShaderTrigger] = Info<ObjectID::PixelateShaderTrigger>;
+            arr[ObjectID::LensCircleShaderTrigger] = Info<ObjectID::LensCircleShaderTrigger>;
+            arr[ObjectID::RadialBlurShaderTrigger] = Info<ObjectID::RadialBlurShaderTrigger>;
+            arr[ObjectID::MotionBlurShaderTrigger] = Info<ObjectID::MotionBlurShaderTrigger>;
+            arr[ObjectID::BulgeShaderTrigger] = Info<ObjectID::BulgeShaderTrigger>;
+            arr[ObjectID::PinchShaderTrigger] = Info<ObjectID::PinchShaderTrigger>;
+            arr[ObjectID::GrayscaleShaderTrigger] = Info<ObjectID::GrayscaleShaderTrigger>;
+            arr[ObjectID::SepiaShaderTrigger] = Info<ObjectID::SepiaShaderTrigger>;
+            arr[ObjectID::InvertColorTrigger] = Info<ObjectID::InvertColorTrigger>;
+            arr[ObjectID::HueShaderTrigger] = Info<ObjectID::HueShaderTrigger>;
+            arr[ObjectID::EditColorShaderTrigger] = Info<ObjectID::EditColorShaderTrigger>;
+            arr[ObjectID::SplitScreenShaderTrigger] = Info<ObjectID::SplitScreenShaderTrigger>;
+            arr[ObjectID::NoEnterEffect] = Info<ObjectID::NoEnterEffect>;
+            arr[ObjectID::FadeTopEnterEffect] = Info<ObjectID::FadeTopEnterEffect>;
+            arr[ObjectID::FadeBottomEnterEffect] = Info<ObjectID::FadeBottomEnterEffect>;
+            arr[ObjectID::FadeLeftEnterEffect] = Info<ObjectID::FadeLeftEnterEffect>;
+            arr[ObjectID::FadeRightEnterEffect] = Info<ObjectID::FadeRightEnterEffect>;
+            arr[ObjectID::SmallToBigEnterEffect] = Info<ObjectID::SmallToBigEnterEffect>;
+            arr[ObjectID::BigToSmallEnterEffect] = Info<ObjectID::BigToSmallEnterEffect>;
+            arr[ObjectID::ChaoticEnterEffect] = Info<ObjectID::ChaoticEnterEffect>;
+            arr[ObjectID::HalveLeftEnterEffect] = Info<ObjectID::HalveLeftEnterEffect>;
+            arr[ObjectID::HalveRightEnterEffect] = Info<ObjectID::HalveRightEnterEffect>;
+            arr[ObjectID::HalveEnterEffect] = Info<ObjectID::HalveEnterEffect>;
+            arr[ObjectID::InverseHalveEnterEffect] = Info<ObjectID::InverseHalveEnterEffect>;
+            arr[ObjectID::NoEnterEffectTrigger] = Info<ObjectID::NoEnterEffectTrigger>;
+            arr[ObjectID::EnterMoveTrigger] = Info<ObjectID::EnterMoveTrigger>;
+            arr[ObjectID::EnterRotateTrigger] = Info<ObjectID::EnterRotateTrigger>;
+            arr[ObjectID::EnterScaleTrigger] = Info<ObjectID::EnterScaleTrigger>;
+            arr[ObjectID::EnterFadeTrigger] = Info<ObjectID::EnterFadeTrigger>;
+            arr[ObjectID::EnterTintTrigger] = Info<ObjectID::EnterTintTrigger>;
+            arr[ObjectID::EnterStopTrigger] = Info<ObjectID::EnterStopTrigger>;
+            arr[ObjectID::PercentTrigger] = Info<ObjectID::PercentTrigger>;
 
             return arr;
         }

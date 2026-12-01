@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Geode/ObjectIDs.hpp>
+
 namespace nwo5::editor::constants {
     static constexpr float GRID_SIZE = 30.0f;
     static constexpr float GRID_SIZE_OBJECT = 10.0f;
@@ -7,9 +9,11 @@ namespace nwo5::editor::constants {
     /// ok so apparently robtop just subtracts 90 from the position when making object strings cuz fuck u and
     /// doesnt use m_toolbarHeight or smth so (this took me like an hour of reverse engineering to figure out im kms)
     static constexpr cocos2d::CCPoint OBJECT_STRING_POSITION_OFFSET{0.0f, -90.0f};
+    static constexpr cocos2d::CCPoint TRIGGER_BODY_OFFSET{0.0f, -4.0f};
 
     static constexpr int MAX_OBJECT_ID = 4539;
     static constexpr int MAX_GROUPS = 9999;
+    static constexpr int MAX_COLORS = 9999;
     static constexpr int MAX_LAYERS = 9999;
     static constexpr int ALL_LAYERS = -1;
 

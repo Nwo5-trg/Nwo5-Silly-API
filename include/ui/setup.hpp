@@ -183,6 +183,7 @@ namespace nwo5::ui {
                 else if constexpr (std::derived_from<Node, geode::Button>) {
                     auto image = m_node->getDisplayNode();
                     image->setScale(scale);
+                    image->setPosition(image->getScaledContentSize() / 2);
                     m_node->setContentSize(image->getScaledContentSize());
                 }
                 else {
@@ -204,6 +205,7 @@ namespace nwo5::ui {
                     auto image = m_node->getDisplayNode();
                     image->setScaleX(x);
                     image->setScaleY(y);
+                    image->setPosition(image->getScaledContentSize() / 2);
                     m_node->setContentSize(image->getScaledContentSize());
                 }
                 else {
@@ -220,6 +222,7 @@ namespace nwo5::ui {
                 else if constexpr (std::derived_from<Node, geode::Button>) {
                     auto image = m_node->getDisplayNode();
                     image->setScaleX(x);
+                    image->setPosition(image->getScaledContentSize() / 2);
                     m_node->setContentSize(image->getScaledContentSize());
                 }
                 else {
@@ -238,6 +241,7 @@ namespace nwo5::ui {
                 else if constexpr (std::derived_from<Node, geode::Button>) {
                     auto image = m_node->getDisplayNode();
                     image->setScaleY(y);
+                    image->setPosition(image->getScaledContentSize() / 2);
                     m_node->setContentSize(image->getScaledContentSize());
                 }
                 else {
@@ -1011,84 +1015,83 @@ namespace nwo5::ui {
             }
         };
 
-        // geode should totally merge my pr fr fr
-        // $class_setup(geode::ButtonBackgroundSprite) {
-        //     Setup<Node> nodeAlignment(geode::ButtonBackgroundSprite::NodeAlignment alignment) {
-        //         m_node->setNodeAlignment(alignment);
-        //         return m_node;
-        //     }
+        $class_setup(geode::ButtonBackgroundSprite) {
+            Setup<Node> nodeAlignment(geode::ButtonBackgroundSprite::NodeAlignment alignment) {
+                m_node->setNodeAlignment(alignment);
+                return m_node;
+            }
 
-        //     Setup<Node> string(geode::ZStringView text) {
-        //         m_node->setString(text.c_str());
-        //         return m_node;
-        //     }
-        //     Setup<Node> font(geode::ZStringView font) {
-        //         m_node->setFont(font);
-        //         return m_node;
-        //     }
+            Setup<Node> string(geode::ZStringView text) {
+                m_node->setString(text.c_str());
+                return m_node;
+            }
+            Setup<Node> font(geode::ZStringView font) {
+                m_node->setFont(font);
+                return m_node;
+            }
 
-        //     Setup<Node> labelOffset(float offset) {
-        //         m_node->setLabelOffset(offset);
-        //         return m_node;
-        //     }
+            Setup<Node> labelOffset(float offset) {
+                m_node->setLabelOffset(offset);
+                return m_node;
+            }
 
-        //     Setup<Node> labelScale(float scale) {
-        //         m_node->setLabelScale(scale);
-        //         return m_node;
-        //     }
-        //     Setup<Node> nodeScale(float scale) {
-        //         m_node->setNodeScale(scale);
-        //         return m_node;
-        //     }
+            Setup<Node> labelScale(float scale) {
+                m_node->setLabelScale(scale);
+                return m_node;
+            }
+            Setup<Node> nodeScale(float scale) {
+                m_node->setNodeScale(scale);
+                return m_node;
+            }
 
-        //     Setup<Node> absoluteWidth(std::optional<float> width) {
-        //         m_node->setWidth(width);
-        //         return m_node;
-        //     }
-        //     Setup<Node> minWidth(float width) {
-        //         m_node->setMinWidth(width);
-        //         return m_node;
-        //     }
-        //     Setup<Node> maxWidth(float width) {
-        //         m_node->setMaxWidth(width);
-        //         return m_node;
-        //     }
-        //     Setup<Node> absoluteHeight(std::optional<float> height) {
-        //         m_node->setHeight(height);
-        //         return m_node;
-        //     }
-        //     Setup<Node> minHeight(float height) {
-        //         m_node->setMinHeight(height);
-        //         return m_node;
-        //     }
-        //     Setup<Node> maxHeight(float height) {
-        //         m_node->setMaxHeight(height);
-        //         return m_node;
-        //     }
-        //     Setup<Node> absoluteSize(cocos2d::CCSize size) {
-        //         m_node->setWidth(size.width);
-        //         m_node->setHeight(size.height);
-        //         return m_node;
-        //     }
-        //     Setup<Node> absoluteSize(float x, float y) {
-        //         m_node->setWidth(x);
-        //         m_node->setHeight(y);
-        //         return m_node;
-        //     }
+            Setup<Node> absoluteWidth(std::optional<float> width) {
+                m_node->setWidth(width);
+                return m_node;
+            }
+            Setup<Node> minWidth(float width) {
+                m_node->setMinWidth(width);
+                return m_node;
+            }
+            Setup<Node> maxWidth(float width) {
+                m_node->setMaxWidth(width);
+                return m_node;
+            }
+            Setup<Node> absoluteHeight(std::optional<float> height) {
+                m_node->setHeight(height);
+                return m_node;
+            }
+            Setup<Node> minHeight(float height) {
+                m_node->setMinHeight(height);
+                return m_node;
+            }
+            Setup<Node> maxHeight(float height) {
+                m_node->setMaxHeight(height);
+                return m_node;
+            }
+            Setup<Node> absoluteSize(cocos2d::CCSize size) {
+                m_node->setWidth(size.width);
+                m_node->setHeight(size.height);
+                return m_node;
+            }
+            Setup<Node> absoluteSize(float x, float y) {
+                m_node->setWidth(x);
+                m_node->setHeight(y);
+                return m_node;
+            }
 
-        //     Setup<Node> padding(const geode::Padding& padding) {
-        //         m_node->setPadding(padding);
-        //         return m_node;
-        //     }
-        //     Setup<Node> gap(float gap) {
-        //         m_node->setGap(gap);
-        //         return m_node;
-        //     }
-        //     Setup<Node> lineAlignment(geode::CrossAxisAlignment alignment) {
-        //         m_node->setLineAlignment(alignment);
-        //         return m_node;
-        //     }
-        // };
+            Setup<Node> padding(const geode::Padding& padding) {
+                m_node->setPadding(padding);
+                return m_node;
+            }
+            Setup<Node> gap(float gap) {
+                m_node->setGap(gap);
+                return m_node;
+            }
+            Setup<Node> lineAlignment(geode::CrossAxisAlignment alignment) {
+                m_node->setLineAlignment(alignment);
+                return m_node;
+            }
+        };
     }
 
     #undef m_node

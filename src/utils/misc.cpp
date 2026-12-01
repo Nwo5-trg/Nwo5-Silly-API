@@ -1,31 +1,12 @@
 #include <utils/include.hpp>
 
+#define FTS_FUZZY_MATCH_IMPLEMENTATION
+#include <Geode/external/fts/fts_fuzzy_match.h>
+
+
 using namespace geode::prelude;
 
 namespace nwo5::utils {
-    size_t stringCount(std::string_view string, std::string_view substr) {
-        size_t count = 0;
-
-        for (auto i = string.find(substr); i != std::string::npos; i = string.find(substr, ++i)) {
-            count++;
-        }
-
-        return count;
-    }
-    size_t stringCountIndependant(std::string_view string, std::string_view substr) {
-        size_t count = 0;
-        const auto size = substr.size();
-
-        for (auto i = string.find(substr); i != std::string::npos; i = string.find(substr, i + size)) {
-            count++;
-        }
-
-        return count;
-    }
-    size_t stringCount(std::string_view string, char substr) {
-        return string::count(string, substr);
-    }
-
     bool isToggled(CCObject* toggler) {
         return !static_cast<CCMenuItemToggler*>(toggler)->m_toggled;
     }
@@ -78,14 +59,47 @@ namespace nwo5::utils {
         return ret;
     }
 
-    CCRect rectOverlap(const CCRect& a, const CCRect& b) {
-        const CCPoint pointA{std::max(a.getMinX(), b.getMinX()), std::max(a.getMinY(), b.getMinY())};
-        const CCPoint pointB{std::min(a.getMaxX(), b.getMaxX()), std::min(a.getMaxY(), b.getMaxY())};
+    #ifdef GEODE_IS_MACOS
+        #include <CoreGraphics/CoreGraphics.h>
+    #endif
 
-        if (pointB.x > pointA.x && pointB.y > pointA.y) {
-            return CCRect{pointA, pointB - pointA};
+    bool modifierDown(KeyboardModifier modifier) {
+        if (modifier & KeyboardModifier::None) {
+            return false;
+        }
+        
+        if (modifier & KeyboardModifier::Alt && !CCKeyboardDispatcher::get()->getAltKeyPressed()) {
+            return false;
+        }
+        if (modifier & KeyboardModifier::Shift && !CCKeyboardDispatcher::get()->getShiftKeyPressed()) {
+            return false;
+        }
+        if (
+            modifier & KeyboardModifier::Control 
+            #ifdef GEODE_IS_MACOS
+            && !(CGEventSourceFlagsState(kCGEventSourceStateCombinedSessionState) & kCGEventFlagMaskControl)
+            #elif
+            && CCKeyboardDispatcher::get()->getControlKeyPressed()
+            #endif
+        ) {
+            return false;
+        }
+        if (modifier & KeyboardModifier::Super && !CCKeyboardDispatcher::get()->getCommandKeyPressed()) {
+            return false;
         }
 
-        return CCRectZero;
+        return true;
     }
+
+    bool weightedFuzzyMatch(geode::ZStringView str, geode::ZStringView query, double wight, double& out) {
+        int score;
+
+        if (fts::fuzzy_match(query.c_str(), str.c_str(), score)) {
+            out = std::max(out, score * wight);
+            
+            return true;
+        }
+        
+        return false;
+    } 
 }

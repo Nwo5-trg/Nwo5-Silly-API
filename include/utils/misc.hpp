@@ -3,15 +3,6 @@
 #include "../export.hpp"
 
 namespace nwo5::utils {
-    /// count how many instances of a substr appear in str
-    /// for str "aaaa" and substr "aa", 3 will be outputed
-    SILLY_API_DLL size_t stringCount(std::string_view string, std::string_view substr);
-    /// count how many *independant* instances of a substr appear in str
-    /// for str "aaaa" and substr "aa", 2 will be outputed
-    SILLY_API_DLL size_t stringCountIndependant(std::string_view string, std::string_view substr);
-    /// the geode util
-    SILLY_API_DLL size_t stringCount(std::string_view string, char substr);
-
     /// ccmenuitemtoggler triggers callback before its actually toggled so
     SILLY_API_DLL bool isToggled(cocos2d::CCObject* toggler);
     /// geodes toggle with callback sets m_toggled incorrectly whcih causes issues with some callbacks, this fixes that
@@ -31,44 +22,24 @@ namespace nwo5::utils {
         static CCTag* create(int tag = cocos2d::kCCNodeTagInvalid);
     };
 
+    /// better than cckeyboarddispatcher (for mac anyway cuz ctrl isnt confused for super, if thers bugs in other platforms lmk)
+    /// @note modifier & KeyboardModifier::None being true always returns false
+    /// @note KeyboardModifier::Super is always false on non mac platforms (atleast i think it should b since cmd always gets passed as false in cckeyboarddispatcher)
+    /// @returns if all passed modifers are down
+    SILLY_API_DLL bool modifierDown(geode::KeyboardModifier modifier);
+
+    SILLY_API_DLL bool weightedFuzzyMatch(geode::ZStringView str, geode::ZStringView query, double wight, double& out);
+
     template<typename T>
     T random(T min, T max) {
         return geode::utils::random::generate(min, max);
     }
+    /// random but inclusive
     template<typename T>
     requires std::is_integral_v<T>
     T random(T min, T max) {
         // cant exactly cahnge the random generator to also work for int max or wtv but good enough
         return geode::utils::random::generate(min, std::min(max, std::numeric_limits<T>::max() - static_cast<T>(1)) + static_cast<T>(1));
-    }
-
-    template<typename T>
-    auto numToString(T num, size_t precision = 4) {
-        return geode::utils::numToString(num, precision);
-    }
-    /// opinionated numtostring
-    /// trims trailing 0s
-    /// zero precision acts as rounding
-    template<typename T>
-    requires std::is_floating_point_v<T>
-    auto numToString(T num, size_t precision = 4) {
-        if (!precision) {
-            return std::to_string(static_cast<long>(std::round(num)));
-        }
-        
-        auto str = geode::utils::numToString(num, precision);
-        
-        if (str.find('.') != std::string::npos) {
-            if (const auto end = str.find_last_not_of('0'); end != std::string::npos) {
-                str.erase(end + 1);
-            }
-
-            if (str.ends_with('.')) {
-                str.pop_back();
-            }
-        }
-
-        return str;
     }
 
     template<typename Callback>
@@ -89,6 +60,19 @@ namespace nwo5::utils {
             bool repeat() const {
                 return data.action == geode::KeyboardInputData::Action::Repeat;
             }
+            bool ctrl() const {
+                return data.modifiers & geode::KeyboardModifier::Control;
+            }
+            bool alt() const {
+                return data.modifiers & geode::KeyboardModifier::Alt;
+            }
+            bool shift() const {
+                return data.modifiers & geode::KeyboardModifier::Shift;
+            }
+            bool super() const {
+                return data.modifiers & geode::KeyboardModifier::Super;
+            }
+            
         } wrapper{data};
         
         return wrapper;
@@ -130,7 +114,63 @@ namespace nwo5::utils {
         }
     }
 
-    SILLY_API_DLL cocos2d::CCRect rectOverlap(const cocos2d::CCRect& a, const cocos2d::CCRect& b);
+    constexpr cocos2d::CCRect rectOverlap(const cocos2d::CCRect& a, const cocos2d::CCRect& b) {
+        const cocos2d::CCPoint pointA{std::max(a.getMinX(), b.getMinX()), std::max(a.getMinY(), b.getMinY())};
+        const cocos2d::CCPoint pointB{std::min(a.getMaxX(), b.getMaxX()), std::min(a.getMaxY(), b.getMaxY())};
+
+        if (pointB.x > pointA.x && pointB.y > pointA.y) {
+            return cocos2d::CCRect{pointA, pointB - pointA};
+        }
+
+        return cocos2d::CCRectZero;
+    }
+
+    constexpr cocos2d::CCPoint getLineCut(cocos2d::CCPoint start, cocos2d::CCRect rect) {
+        const auto direction = ((rect.origin + rect.size / 2) - start);
+        auto intersection = start + direction;
+        float cutAt = 1.0f;
+
+        for (float edge : {rect.getMinX(), rect.getMaxX()}) {
+            if (!direction.x) {
+                continue;
+            }
+
+            const auto t = (edge - start.x) / direction.x;
+            const auto y = start.y + t * direction.y;
+
+            if (t >= 0.0f && t <= 1.0f && y >= rect.getMinY() && y <= rect.getMaxY() && t < cutAt) {
+                intersection = cocos2d::CCPoint{edge, y};
+                cutAt = t;
+            }
+        }
+
+        for (float edge : {rect.getMinY(), rect.getMaxY()}) {
+            if (!direction.y) {
+                continue;
+            }
+
+            const auto t = (edge - start.y) / direction.y;
+            const auto x = start.x + t * direction.x;
+
+            if (t >= 0.0f && t <= 1.0f && x >= rect.getMinX() && x <= rect.getMaxX() && t < cutAt) {
+                intersection = cocos2d::CCPoint{x, edge};
+                cutAt = t;
+            }
+        }
+
+        return intersection;
+    }
+
+    constexpr uint32_t hashInt(uint32_t val, uint32_t offset = 0) {
+        val ^= offset + 0x9e3779b9;
+        val = (val ^ 61) ^ (val >> 16);
+        val += (val << 3);
+        val ^= (val >> 4);
+        val *= 0x27d4eb2d;
+        val ^= (val >> 15);
+        
+        return val;
+    }
 
     // very unnecessary template shenanigans but fun :33333
 

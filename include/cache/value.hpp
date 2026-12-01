@@ -55,8 +55,14 @@ namespace nwo5::cache {
         operator const T&() const {
             return m_value;
         }
+        auto operator==(const ValueCache& val) const {
+            return m_value == val.get();
+        }
         auto operator==(const T& val) const {
             return m_value == val;
+        }
+        auto operator!=(const ValueCache& val) const {
+            return m_value != val.get();
         }
         auto operator!=(const T& val) const {
             return m_value != val;

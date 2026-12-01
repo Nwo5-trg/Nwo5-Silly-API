@@ -19,7 +19,7 @@ namespace nwo5::editor::trigger {
     const TriggerInfo& get(int id) {
         static const auto arr = impl::createTriggerInfoArray();
         
-        if (id < COLOR_TRIGGER || id > constants::MAX_OBJECT_ID) {
+        if (id < ObjectID::ColorTrigger || id > constants::MAX_OBJECT_ID) {
             return arr.front();
         }
 
@@ -43,18 +43,18 @@ namespace nwo5::editor::trigger {
         }
 
         switch (id) {
-            case COLOR_TRIGGER: return obj->m_targetColor;
-            case PICKUP_TRIGGER: [[__fallthrough__]]; // fuck you compile with clang specifically cuz i think this looks a lil cooler :3
-            case TIME_CONTROL_TRIGGER: [[__fallthrough__]];
-            case ITEM_PERSIST_TRIGGER: [[__fallthrough__]];
-            case PLATFORMER_PERCENT_TRIGGER: [[__fallthrough__]];
-            case COLLISION_BLOCK: [[__fallthrough__]];
-            case COLLISION_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_itemID;
-            case STATIC_CAMERA_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_centerGroupID;
-            case GAMEPLAY_ROTATE_TRIGGER: return static_cast<RotateGameplayGameObject*>(obj)->m_targetChannelID;
-            case EDIT_SONG_TRIGGER: [[__fallthrough__]];
-            case SONG_TRIGGER: return static_cast<SongTriggerGameObject*>(obj)->m_songChannel;
-            case EDIT_SFX_TRIGGER: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxUniqueID;
+            case ObjectID::ColorTrigger: return obj->m_targetColor;
+            case ObjectID::PickupTrigger: [[__fallthrough__]]; // fuck you compile with clang specifically cuz i think this looks a lil cooler :3
+            case ObjectID::TimeControlTrigger: [[__fallthrough__]];
+            case ObjectID::PersistentItemSetupTrigger: [[__fallthrough__]];
+            case ObjectID::PercentTrigger: [[__fallthrough__]];
+            case ObjectID::CollisionBlock: [[__fallthrough__]];
+            case ObjectID::CollisionTrigger: return static_cast<EffectGameObject*>(obj)->m_itemID;
+            case ObjectID::StaticCameraTrigger: return static_cast<EffectGameObject*>(obj)->m_centerGroupID;
+            case ObjectID::GameplayRotationTrigger: return static_cast<RotateGameplayGameObject*>(obj)->m_targetChannelID;
+            case ObjectID::EditSongTrigger: [[__fallthrough__]];
+            case ObjectID::SongTrigger: return static_cast<SongTriggerGameObject*>(obj)->m_songChannel;
+            case ObjectID::EditSFXTrigger: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxUniqueID;
             default: return static_cast<EffectGameObject*>(obj)->m_targetGroupID;
         }
     }
@@ -76,15 +76,15 @@ namespace nwo5::editor::trigger {
         }
 
         switch (id) {
-            case EDIT_ADVANCED_FOLLOW_TRIGGER: [[__fallthrough__]];
-            case RETARGET_ADVANCED_FOLLOW_TRIGGER: [[__fallthrough__]];
-            case STOP_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_targetControlID ? InputType::Control : InputType::Group;
-            case PULSE_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_pulseTargetType == 1 ? InputType::Group : InputType::Color;
-            case GAMEPLAY_ROTATE_TRIGGER: return static_cast<RotateGameplayGameObject*>(obj)->m_changeChannel ? InputType::Channel : InputType::None;
-            case SHOCK_WAVE_SHADER_TRIGGER: [[__fallthrough__]];
-            case SHOCK_LINE_SHADER_TRIGGER: [[__fallthrough__]];
-            case RADIAL_BLUR_SHADER_TRIGGER: [[__fallthrough__]];
-            case BULGE_SHADER_TRIGGER: return targetModeEnabled(obj) ? InputType::Group : InputType::None;
+            case ObjectID::EditAdvancedFollowTrigger: [[__fallthrough__]];
+            case ObjectID::ReTargetAdvancedFollowTrigger: [[__fallthrough__]];
+            case ObjectID::StopTrigger: return static_cast<EffectGameObject*>(obj)->m_targetControlID ? InputType::Control : InputType::Group;
+            case ObjectID::PulseTrigger: return static_cast<EffectGameObject*>(obj)->m_pulseTargetType == 1 ? InputType::Group : InputType::Color;
+            case ObjectID::GameplayRotationTrigger: return static_cast<RotateGameplayGameObject*>(obj)->m_changeChannel ? InputType::Channel : InputType::None;
+            case ObjectID::ShockWaveShaderTrigger: [[__fallthrough__]];
+            case ObjectID::ShockLineShaderTrigger: [[__fallthrough__]];
+            case ObjectID::RadialBlurShaderTrigger: [[__fallthrough__]];
+            case ObjectID::BulgeShaderTrigger: return targetModeEnabled(obj) ? InputType::Group : InputType::None;
             default: return InputType::None;
         }
 
@@ -98,35 +98,35 @@ namespace nwo5::editor::trigger {
             return;
         }
 
-        if (info.category() == Category::EnterEffect || info.category() == Category::AdvancedEnter || id == ENTER_STOP_TRIGGER) {
+        if (info.category() == Category::EnterEffect || info.category() == Category::AdvancedEnter || id == ObjectID::EnterStopTrigger) {
             static_cast<EnterEffectObject*>(obj)->m_enterChannel = val;
 
             return;
         }
 
         switch (id) {
-            case COLOR_TRIGGER: {
+            case ObjectID::ColorTrigger: {
                 obj->m_targetColor = val;
             break; }
-            case PICKUP_TRIGGER: [[__fallthrough__]];
-            case TIME_CONTROL_TRIGGER: [[__fallthrough__]];
-            case ITEM_PERSIST_TRIGGER: [[__fallthrough__]];
-            case PLATFORMER_PERCENT_TRIGGER: [[__fallthrough__]];
-            case COLLISION_BLOCK: [[__fallthrough__]];
-            case COLLISION_TRIGGER: {
+            case ObjectID::PickupTrigger: [[__fallthrough__]];
+            case ObjectID::TimeControlTrigger: [[__fallthrough__]];
+            case ObjectID::PersistentItemSetupTrigger: [[__fallthrough__]];
+            case ObjectID::PercentTrigger: [[__fallthrough__]];
+            case ObjectID::CollisionBlock: [[__fallthrough__]];
+            case ObjectID::CollisionTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_itemID = val;
             break; }
-            case STATIC_CAMERA_TRIGGER: {
+            case ObjectID::StaticCameraTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_centerGroupID = val;
             break; }
-            case GAMEPLAY_ROTATE_TRIGGER: {
+            case ObjectID::GameplayRotationTrigger: {
                 static_cast<RotateGameplayGameObject*>(obj)->m_targetChannelID = val;
             break; }
-            case EDIT_SONG_TRIGGER: [[__fallthrough__]];
-            case SONG_TRIGGER: {
+            case ObjectID::EditSongTrigger: [[__fallthrough__]];
+            case ObjectID::SongTrigger: {
                 static_cast<SongTriggerGameObject*>(obj)->m_songChannel = val;
             break; }
-            case EDIT_SFX_TRIGGER: {
+            case ObjectID::EditSFXTrigger: {
                 static_cast<SFXTriggerGameObject*>(obj)->m_sfxUniqueID = val;
             break; }
             default: {
@@ -153,7 +153,7 @@ namespace nwo5::editor::trigger {
 
         const auto& info = get(id);
         
-        if (!info.secondaryTarget().exists() || id == SPAWN_TRIGGER) {
+        if (!info.secondaryTarget().exists() || id == ObjectID::SpawnTrigger) {
             return 0;
         }
 
@@ -166,16 +166,16 @@ namespace nwo5::editor::trigger {
         }
 
         switch (id) {
-            case COLOR_TRIGGER: [[__fallthrough__]];
-            case PULSE_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_copyColorID;
-            case MOVE_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_targetModCenterID;
-            case ANIMATION_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_animationID;
-            case COUNT_TRIGGER: [[__fallthrough__]];
-            case INSTANT_COUNT_TRIGGER: [[__fallthrough__]];
-            case TIME_TRIGGER: [[__fallthrough__]];
-            case TIME_EVENT_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_itemID;
-            case EDIT_SFX_TRIGGER: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxGroup;
-            case AREA_STOP_TRIGGER: return static_cast<EnterEffectObject*>(obj)->m_effectID;
+            case ObjectID::ColorTrigger: [[__fallthrough__]];
+            case ObjectID::PulseTrigger: return static_cast<EffectGameObject*>(obj)->m_copyColorID;
+            case ObjectID::MoveTrigger: return static_cast<EffectGameObject*>(obj)->m_targetModCenterID;
+            case ObjectID::AnimateTrigger: return static_cast<EffectGameObject*>(obj)->m_animationID;
+            case ObjectID::CountTrigger: [[__fallthrough__]];
+            case ObjectID::InstantCountTrigger: [[__fallthrough__]];
+            case ObjectID::TimeTrigger: [[__fallthrough__]];
+            case ObjectID::TimeEventTrigger: return static_cast<EffectGameObject*>(obj)->m_itemID;
+            case ObjectID::EditSFXTrigger: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxGroup;
+            case ObjectID::AreaStopTrigger: return static_cast<EnterEffectObject*>(obj)->m_effectID;
             default: return static_cast<EffectGameObject*>(obj)->m_centerGroupID;
         }
     }
@@ -193,9 +193,9 @@ namespace nwo5::editor::trigger {
         }
 
         switch(id) {
-            case COLOR_TRIGGER: [[__fallthrough__]];
-            case PULSE_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_copyColorID ? InputType::Color : InputType::None;
-            case MOVE_TRIGGER: return targetModeEnabled(obj) ? InputType::Group : InputType::None;
+            case ObjectID::ColorTrigger: [[__fallthrough__]];
+            case ObjectID::PulseTrigger: return static_cast<EffectGameObject*>(obj)->m_copyColorID ? InputType::Color : InputType::None;
+            case ObjectID::MoveTrigger: return targetModeEnabled(obj) ? InputType::Group : InputType::None;
             default: return InputType::None;
         }
     }
@@ -204,7 +204,7 @@ namespace nwo5::editor::trigger {
 
         const auto& info = get(id);
         
-        if (!info.secondaryTarget().exists() || id == SPAWN_TRIGGER) {
+        if (!info.secondaryTarget().exists() || id == ObjectID::SpawnTrigger) {
             return;
         }
 
@@ -226,26 +226,26 @@ namespace nwo5::editor::trigger {
         }
 
         switch (id) {
-            case COLOR_TRIGGER: [[__fallthrough__]];
-            case PULSE_TRIGGER: {
+            case ObjectID::ColorTrigger: [[__fallthrough__]];
+            case ObjectID::PulseTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_copyColorID = val;
             break; }
-            case MOVE_TRIGGER: {
+            case ObjectID::MoveTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_targetModCenterID = val;
             break; }
-            case ANIMATION_TRIGGER: {
+            case ObjectID::AnimateTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_animationID = val;
             break; }
-            case COUNT_TRIGGER: [[__fallthrough__]];
-            case INSTANT_COUNT_TRIGGER: [[__fallthrough__]];
-            case TIME_TRIGGER: [[__fallthrough__]];
-            case TIME_EVENT_TRIGGER: {
+            case ObjectID::CountTrigger: [[__fallthrough__]];
+            case ObjectID::InstantCountTrigger: [[__fallthrough__]];
+            case ObjectID::TimeTrigger: [[__fallthrough__]];
+            case ObjectID::TimeEventTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_itemID = val;
             break; }
-            case EDIT_SFX_TRIGGER: {
+            case ObjectID::EditSFXTrigger: {
                 static_cast<SFXTriggerGameObject*>(obj)->m_sfxGroup = val;
             break; }
-            case AREA_STOP_TRIGGER: {
+            case ObjectID::AreaStopTrigger: {
                 static_cast<EnterEffectObject*>(obj)->m_effectID = val;
             break; }
             default: {
@@ -281,13 +281,13 @@ namespace nwo5::editor::trigger {
         }
 
         switch (id) {
-            case MOVE_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_targetModCenterID;
-            case ROTATE_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_rotationTargetID;
-            case KEYFRAME_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_animationID;
-            case SFX_TRIGGER: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxUniqueID;
-            case EDIT_SONG_TRIGGER: [[__fallthrough__]];
-            case EDIT_SFX_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_targetGroupID;
-            case GRADIENT_TRIGGER: return static_cast<GradientTriggerObject*>(obj)->m_gradientID;
+            case ObjectID::MoveTrigger: return static_cast<EffectGameObject*>(obj)->m_targetModCenterID;
+            case ObjectID::RotateTrigger: return static_cast<EffectGameObject*>(obj)->m_rotationTargetID;
+            case ObjectID::KeyframeAnimationTrigger: return static_cast<EffectGameObject*>(obj)->m_animationID;
+            case ObjectID::SFXTrigger: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxUniqueID;
+            case ObjectID::EditSongTrigger: [[__fallthrough__]];
+            case ObjectID::EditSFXTrigger: return static_cast<EffectGameObject*>(obj)->m_targetGroupID;
+            case ObjectID::GradientTrigger: return static_cast<GradientTriggerObject*>(obj)->m_gradientID;
             default: return static_cast<EffectGameObject*>(obj)->m_itemID;
         }
     }
@@ -300,7 +300,7 @@ namespace nwo5::editor::trigger {
             return InputType::None;
         }
         
-        if (id == MOVE_TRIGGER || id == ROTATE_TRIGGER) {
+        if (id == ObjectID::MoveTrigger || id == ObjectID::RotateTrigger) {
             return targetModeEnabled(obj) ? InputType::Group : InputType::None;
         }
 
@@ -322,23 +322,23 @@ namespace nwo5::editor::trigger {
         }
 
         switch (id) {
-            case MOVE_TRIGGER: {
+            case ObjectID::MoveTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_targetModCenterID = val;
             break; }
-            case ROTATE_TRIGGER: {
+            case ObjectID::RotateTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_rotationTargetID = val;
             break; }
-            case KEYFRAME_TRIGGER: {
+            case ObjectID::KeyframeAnimationTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_animationID = val;
             break; }
-            case SFX_TRIGGER: {
+            case ObjectID::SFXTrigger: {
                 static_cast<SFXTriggerGameObject*>(obj)->m_sfxUniqueID = val;
             break; }
-            case EDIT_SONG_TRIGGER: [[__fallthrough__]];
-            case EDIT_SFX_TRIGGER: {
+            case ObjectID::EditSongTrigger: [[__fallthrough__]];
+            case ObjectID::EditSFXTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_targetGroupID = val;
             break; }
-            case GRADIENT_TRIGGER: {
+            case ObjectID::GradientTrigger: {
                 static_cast<GradientTriggerObject*>(obj)->m_gradientID = val;
             break; }
             default: {
@@ -370,10 +370,10 @@ namespace nwo5::editor::trigger {
         }
         
         switch (id) {
-            case EDIT_SONG_TRIGGER: [[__fallthrough__]];
-            case EDIT_SFX_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_centerGroupID;
-            case SFX_TRIGGER: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxGroup;
-            case AREA_TINT_TRIGGER: return static_cast<EnterEffectObject*>(obj)->m_tintChannelID;
+            case ObjectID::EditSongTrigger: [[__fallthrough__]];
+            case ObjectID::EditSFXTrigger: return static_cast<EffectGameObject*>(obj)->m_centerGroupID;
+            case ObjectID::SFXTrigger: return static_cast<SFXTriggerGameObject*>(obj)->m_sfxGroup;
+            case ObjectID::AreaTintTrigger: return static_cast<EnterEffectObject*>(obj)->m_tintChannelID;
             default: return static_cast<EffectGameObject*>(obj)->m_itemID2;
         }
     }
@@ -390,14 +390,14 @@ namespace nwo5::editor::trigger {
         }
         
         switch (id) {
-            case EDIT_SONG_TRIGGER: [[__fallthrough__]];
-            case EDIT_SFX_TRIGGER: {
+            case ObjectID::EditSongTrigger: [[__fallthrough__]];
+            case ObjectID::EditSFXTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_centerGroupID = val;
             break; }
-            case SFX_TRIGGER: {
+            case ObjectID::SFXTrigger: {
                 static_cast<SFXTriggerGameObject*>(obj)->m_sfxGroup = val;
             break; }
-            case AREA_TINT_TRIGGER: {
+            case ObjectID::AreaTintTrigger: {
                 static_cast<EnterEffectObject*>(obj)->m_tintChannelID = val;
             break; }
             default: {
@@ -428,7 +428,7 @@ namespace nwo5::editor::trigger {
         if (info.category() == Category::Shader) {
             auto shader = static_cast<ShaderGameObject*>(obj);
 
-            if (id == SHOCK_WAVE_SHADER_TRIGGER || id == SHOCK_LINE_SHADER_TRIGGER) {
+            if (id == ObjectID::ShockWaveShaderTrigger || id == ObjectID::ShockLineShaderTrigger) {
                 return shader->m_fadeIn + shader->m_fadeOut;
             }
             else {
@@ -436,7 +436,7 @@ namespace nwo5::editor::trigger {
             }
         }
 
-        if (id == PULSE_TRIGGER) {
+        if (id == ObjectID::PulseTrigger) {
             auto trigger = static_cast<EffectGameObject*>(obj);
 
             return trigger->m_fadeInDuration + trigger->m_holdDuration + trigger->m_fadeOutDuration;
@@ -453,7 +453,7 @@ namespace nwo5::editor::trigger {
             return;
         }
 
-        if (info.category() == Category::Shader || id == PULSE_TRIGGER) {
+        if (info.category() == Category::Shader || id == ObjectID::PulseTrigger) {
             return;
         }
 
@@ -533,13 +533,13 @@ namespace nwo5::editor::trigger {
     }
     bool targetModeEnabled(GameObject* obj) {
         switch (obj->m_objectID) {
-            case SHOCK_WAVE_SHADER_TRIGGER: [[__fallthrough__]];
-            case SHOCK_LINE_SHADER_TRIGGER: [[__fallthrough__]];
-            case RADIAL_BLUR_SHADER_TRIGGER: [[__fallthrough__]];
-            case BULGE_SHADER_TRIGGER: return static_cast<ShaderGameObject*>(obj)->m_useX;
-            case STATIC_CAMERA_TRIGGER: return static_cast<CameraTriggerGameObject*>(obj)->m_followObject;
-            case MOVE_TRIGGER: [[__fallthrough__]];
-            case ROTATE_TRIGGER: return static_cast<EffectGameObject*>(obj)->m_useMoveTarget || static_cast<EffectGameObject*>(obj)->m_isDirectionFollowSnap360;
+            case ObjectID::ShockWaveShaderTrigger: [[__fallthrough__]];
+            case ObjectID::ShockLineShaderTrigger: [[__fallthrough__]];
+            case ObjectID::RadialBlurShaderTrigger: [[__fallthrough__]];
+            case ObjectID::BulgeShaderTrigger: return static_cast<ShaderGameObject*>(obj)->m_useX;
+            case ObjectID::StaticCameraTrigger: return static_cast<CameraTriggerGameObject*>(obj)->m_followObject;
+            case ObjectID::MoveTrigger: [[__fallthrough__]];
+            case ObjectID::RotateTrigger: return static_cast<EffectGameObject*>(obj)->m_useMoveTarget || static_cast<EffectGameObject*>(obj)->m_isDirectionFollowSnap360;
             default: return false;
         }
     }

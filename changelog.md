@@ -1,3 +1,19 @@
+## v3.2.0
+**Added**
+- a bunch of new utils
+- some utils for modifiers/some utils functions in general
+- stripped down readme docs a lot but also updated them
+
+**Changed**
+- reorganized some utils headers and technically some abi breaks but shouldnt fuck up any mods on the index
+- as part of that make a lot of small util functions inline so hopefully they can get optimized
+
+**Fixed**
+- scaling geode::Buttons
+
+**Removed**
+- trigger name constants in favour of object ids absolute added
+
 ## v3.1.0
 **Added**
 - more slider node setup functions
