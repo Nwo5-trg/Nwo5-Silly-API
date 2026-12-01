@@ -38,7 +38,7 @@ namespace nwo5::editor::trigger {
             return 0;
         }
 
-        if (info.category() == Category::EnterEffect || info.category() == Category::AdvancedEnter || id == ENTER_STOP_TRIGGER) {
+        if (info.category() == Category::EnterEffect || info.category() == Category::AdvancedEnter || id == ObjectID::EnterStopTrigger) {
             return static_cast<EnterEffectObject*>(obj)->m_enterChannel;
         }
 
