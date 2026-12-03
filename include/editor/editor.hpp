@@ -132,6 +132,9 @@ namespace nwo5::editor {
     /// @returns group parent or returns nullptr if group has no group parent
     SILLY_API_DLL GameObject* groupParent(int group);
 
+    /// credit prevter or smth
+    SILLY_API_DLL void forEachInSection(geode::Function<void(GameObject*)> callback);
+
     /// gets grid snapped pos, optionally using an id as an offset
     /// @param gridSize grid size
     /// @returns pos of snapped position
