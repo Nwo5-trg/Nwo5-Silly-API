@@ -93,6 +93,10 @@ namespace nwo5::cache {
         const T& get() const {
             return m_value;
         }
+        /// get default value
+        const T& getDefault() const {
+            return m_default;
+        }
         /// reset value to default and sync
         /// @returns old value
         T reset() {
