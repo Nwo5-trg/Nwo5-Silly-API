@@ -3,6 +3,7 @@
 - a bunch of new utils
 - some utils for modifiers/some utils functions in general
 - stripped down readme docs a lot but also updated them
+- more coltypes
 
 **Changed**
 - reorganized some utils headers and technically some abi breaks but shouldnt fuck up any mods on the index
