@@ -1,11 +1,67 @@
 #include <editor/include.hpp>
 #include <utils/include.hpp>
+#include <asp/iter.hpp>
 #include <ranges>
 
 using namespace geode::prelude;
 
 namespace nwo5::editor::object {
     namespace impl {
+        // ty alpha
+        static cocos2d::CCArray* createObjectsFromString(std::string const& str, bool undo) {
+            if (str == " " || str.empty()) {
+                return nullptr;
+            }
+
+            auto created = CCArray::create();
+
+            std::vector<std::string> values{606};
+            std::vector<void*> exists{606};
+            auto objects = geode::utils::string::split(str, ";");
+
+            for (const auto& obj : objects) {
+                std::fill(exists.begin(), exists.end(), nullptr);
+
+                [&] () {
+                    if (obj.empty() || obj.find(',') == std::string::npos) return;
+
+                    bool isKey = true;
+                    int key = 0;
+
+                    for (auto s : asp::iter::split(obj, ",")) {
+                        if (isKey) {
+                            key = numFromString<int>(s).unwrapOrDefault();
+                        }
+                        else if (key > 0 && key < 606) {
+                            values[key] = s;
+                            exists[key] = editor::layer();
+                        }
+                        isKey = !isKey;
+                    }
+                }();
+
+                auto object = GameObject::objectFromVector(values, exists, editor::layer(), false);
+
+                if (object) {
+                    object->setVisible(false);
+                    editor::layer()->addToSection(object);
+                    editor::layer()->addSpecial(object);
+                    short layer = editor::layer()->m_currentLayer;
+
+                    if (layer != -1 && !editor::layer()->m_keepEditorLayer && object->m_editorLayer != layer && object->m_editorLayer2 != layer) {
+                        object->m_editorLayer = layer;
+                    }
+
+                    created->addObject(object);
+                }
+            }
+
+            if (undo) {
+                editor::layer()->addToUndoList(UndoObject::createWithArray(created, UndoCommand::Paste), false);
+            }
+
+            return created;
+        }
         GameObject* createObject(int id, CCPoint pos, bool undo, bool setup) {
             if (notLoaded(LoadedType::EditorValid)) {
                 return nullptr;
@@ -15,27 +71,27 @@ namespace nwo5::editor::object {
                 return editor::layer()->createObject(id, pos, !undo);
             }
             else {
-                auto arr = editor::layer()->createObjectsFromString(fmt::format("1,{},2,{},3,{}", id, pos.x, pos.y), !undo, true);
+                auto arr = createObjectsFromString(fmt::format("1,{},2,{},3,{}", id, pos.x, pos.y), undo);
 
                 return arr ? static_cast<GameObject*>(arr->firstObject()) : nullptr;
             }
         }
         GameObject* createObject(int id, CCPoint pos, geode::ZStringView args, bool undo) {
-            auto arr = editor::layer()->createObjectsFromString(
+            auto arr = createObjectsFromString(
                 fmt::format(
                     "1,{},2,{},3,{},{}", id, pos.x, pos.y, args.view().starts_with(',') ? args.view().substr(1) : args.view()
-                ), !undo, true
+                ), undo
             );
 
             return arr ? static_cast<GameObject*>(arr->firstObject()) : nullptr;
         }
         GameObject* createObject(geode::ZStringView str, bool undo) {
-            auto arr = editor::layer()->createObjectsFromString(str, !undo, true);
+            auto arr = createObjectsFromString(str, undo);
 
             return arr ? static_cast<GameObject*>(arr->firstObject()) : nullptr;
         }
         CCArray* createObjects(geode::ZStringView str, bool undo) {
-            return editor::layer()->createObjectsFromString(str, !undo, true);
+            return createObjectsFromString(str, undo);
         }
     }
 

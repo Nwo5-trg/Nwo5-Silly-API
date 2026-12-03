@@ -47,6 +47,7 @@ namespace nwo5::editor::object {
         return static_cast<T*>(impl::createObject(id, cocos2d::CCPointZero, args, undo));
     }
     /// pretty much fmt::format("1,{},2,{},3,{},{}", id, pos.x, pos.y, args)
+    /// ty alpha for the 2.2091 fix
     /// @param id obj id
     /// @param pos pos to create obj at
     /// @param args any additional config for the obj as an obj string, can include leading comma
