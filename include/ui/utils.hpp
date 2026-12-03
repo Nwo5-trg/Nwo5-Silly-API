@@ -42,29 +42,79 @@ namespace nwo5::ui {
         return node ? node->getScaledContentHeight() : 0.0f;
     }
 
-    inline cocos2d::CCPoint top(cocos2d::CCNode* node) {
-        return {x(node), y(node) + sh(node) / 2};
+    // negative offests are inwards, positive offsets are outwards
+
+    inline cocos2d::CCPoint top(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMidX(), bb.getMaxY() + offset};
     }
-    inline cocos2d::CCPoint bottom(cocos2d::CCNode* node) {
-        return {x(node), y(node) - sh(node) / 2};
+    inline cocos2d::CCPoint bottom(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMidX(), bb.getMinY() - offset};
     }
-    inline cocos2d::CCPoint right(cocos2d::CCNode* node) {
-        return {x(node) + sw(node) / 2, y(node)};
+    inline cocos2d::CCPoint right(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMaxX() + offset, bb.getMidY()};
     }
-    inline cocos2d::CCPoint left(cocos2d::CCNode* node) {
-        return {x(node) - sw(node) / 2, y(node)};
+    inline cocos2d::CCPoint left(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMinX() - offset, bb.getMidY()};
     }
-    inline cocos2d::CCPoint topRight(cocos2d::CCNode* node) {
-        return {x(node) + sw(node) / 2, y(node) + sh(node) / 2};
+    inline cocos2d::CCPoint topRight(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMaxX() + offset, bb.getMaxY() + offset};
     }
-    inline cocos2d::CCPoint topLeft(cocos2d::CCNode* node) {
-        return {x(node) - sw(node) / 2, y(node) + sh(node) / 2};
+    inline cocos2d::CCPoint topLeft(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMinX() - offset, bb.getMaxY() + offset};
     }
-    inline cocos2d::CCPoint bottomRight(cocos2d::CCNode* node) {
-        return {x(node) + sw(node) / 2, y(node) - sh(node) / 2};
+    inline cocos2d::CCPoint bottomRight(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMaxX() + offset, bb.getMinY() - offset};
     }
-    inline cocos2d::CCPoint bottomLeft(cocos2d::CCNode* node) {
-        return {x(node) - sw(node) / 2, y(node) - sh(node) / 2};
+    inline cocos2d::CCPoint bottomLeft(cocos2d::CCNode* node, float offset = 0.0f) {
+        if (!node) {
+            return cocos2d::CCPointZero;
+        }
+
+        const auto bb = node->boundingBox();
+
+        return {bb.getMinX() - offset, bb.getMinY() - offset};
     }
 
     inline cocos2d::CCPoint mid(cocos2d::CCNode* node, cocos2d::CCNode* otherNode) {
