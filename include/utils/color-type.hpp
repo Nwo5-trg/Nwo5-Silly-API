@@ -169,7 +169,7 @@ namespace nwo5::utils {
             }
         } Pink;
 
-        constexpr Col(auto r, auto g, auto b, auto a = 255.0f)
+        constexpr Col(float r, float g, float b, float a = 255.0f)
             : r(r), g(g), b(b), a(a) {}
         constexpr Col()
             : r(0.0f), g(0.0f), b(0.0f), a(255.0f) {}
