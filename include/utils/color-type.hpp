@@ -44,11 +44,11 @@ namespace nwo5::utils {
     }
 
     struct Col {
-        static constexpr impl::ColBase<{ 0, 0, 0, 0 }> Clear;
-        static constexpr impl::ColBase<{ 0, 0, 0, 255 }> Black;
-        static constexpr impl::ColBase<{ 255, 255, 255, 255 }> White;
-        static constexpr impl::ColBase<{ 100, 63, 50, 255 }> Brown;
-        static constexpr struct : impl::ColBase<{ 166, 166, 166, 255 }> {
+        static constexpr impl::ColBase<cocos2d::ccColor4B{0, 0, 0, 0 }> Clear;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{0, 0, 0, 255 }> Black;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{255, 255, 255, 255 }> White;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{100, 63, 50, 255 }> Brown;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{166, 166, 166, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::Gray;
             }
@@ -59,29 +59,42 @@ namespace nwo5::utils {
                 return geode::EditorBaseColor::Gray;
             }
         } Gray;
-        static constexpr impl::ColBase<{ 200, 200, 200, 255 }> LightGray;
-        static constexpr struct : impl::ColBase<{ 100, 100, 100, 255 }> {
+        static constexpr impl::ColBase<cocos2d::ccColor4B{200, 200, 200, 255 }> LightGray;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{100, 100, 100, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::DarkGray;
             }
         } DarkGray;
-        static constexpr struct : impl::ColBase<{ 255, 0, 0, 255 }> {
+        static constexpr  impl::ColBase<cocos2d::ccColor4B{ 255, 127, 127, 255 }> LightRed;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{255, 0, 0, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::Red;
             }
         } Red;
-        static constexpr struct : impl::ColBase<{ 255, 127, 0, 255 }> {
+        static constexpr impl::ColBase<cocos2d::ccColor4B{ 127, 0, 0, 255 }> DarkRed;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{255, 192, 127, 255 }> LightOrange;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{255, 127, 0, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::Orange;
             }
         } Orange;
-        static constexpr struct : impl::ColBase<{ 255, 150, 127, 255 }> {
+        static constexpr impl::ColBase<cocos2d::ccColor4B{127, 63, 0, 255 }> DarkOrange;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{255, 150, 127, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::Salmon;
             }
         } Salmon;
-        static constexpr impl::ColBase<{ 255, 255, 0, 255 }> Yellow;
-        static constexpr struct : impl::ColBase<{ 0, 255, 0, 255 }> {
+        static constexpr impl::ColBase<cocos2d::ccColor4B{255, 255, 127, 255 }> LightYellow;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{255, 255, 0, 255 }> Yellow;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{127, 127, 0, 255 }> DarkYellow;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{255, 200, 0, 255 }> Gold;
+        static constexpr impl::ColBase<cocos2d::ccColor4B{127, 255, 127, 255 }> LightGreen;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{63, 255, 63, 255 }> {
+            constexpr operator geode::EditorBaseColor() const {
+                return geode::EditorBaseColor::BrightGreen;
+            }
+        } BrightGreen;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{0, 255, 0, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::Green;
             }
@@ -95,27 +108,23 @@ namespace nwo5::utils {
                 return geode::CategoryBaseColor::Green;
             }
         } Green;
-        static constexpr struct : impl::ColBase<{ 63, 255, 63, 255 }> {
-            constexpr operator geode::EditorBaseColor() const {
-                return geode::EditorBaseColor::BrightGreen;
-            }
-        } BrightGreen;
-        static constexpr struct : impl::ColBase<{ 0, 192, 0, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{0, 192, 0, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::DimGreen;
             }
         } DimGreen;
-        static constexpr struct : impl::ColBase<{ 0, 200, 192, 255 }> {
+        static constexpr impl::ColBase<cocos2d::ccColor4B{0, 127, 0, 255 }> DarkGreen;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{0, 200, 192, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::Teal;
             }
         } Teal;
-        static constexpr struct : impl::ColBase<{ 100, 192, 255, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{127, 127, 255, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::LightBlue;
             }
         } LightBlue;
-        static constexpr struct : impl::ColBase<{ 0, 200, 255, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{0, 200, 255, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::Cyan;
             }
@@ -123,12 +132,12 @@ namespace nwo5::utils {
                 return geode::EditorBaseColor::Cyan;
             }
         } Cyan;
-        static constexpr struct : impl::ColBase<{ 127, 150, 255, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{127, 150, 255, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::Aqua;
             }
         } Aqua;
-        static constexpr struct : impl::ColBase<{ 0, 0, 255, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{0, 0, 255, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::Blue;
             }
@@ -139,27 +148,28 @@ namespace nwo5::utils {
                 return geode::LeaderboardBaseColor::Blue;
             }
         } Blue;
-        static constexpr struct : impl::ColBase<{ 50, 80, 100, 255 }> {
+        static constexpr impl::ColBase<cocos2d::ccColor4B{0, 0, 127, 255 }> DarkBlue;
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{50, 80, 100, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::DarkAqua;
             }
         } DarkAqua;
-        static constexpr struct : impl::ColBase<{ 200, 63, 255, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{200, 63, 255, 255 }> {
             constexpr operator geode::AccountBaseColor() const {
                 return geode::AccountBaseColor::Purple;
             }
         } Purple;
-        static constexpr struct : impl::ColBase<{ 80, 63, 80, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{80, 63, 80, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::DarkPurple;
             }
         } DarkPurple;
-        static constexpr struct : impl::ColBase<{ 255, 100, 255, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{255, 100, 255, 255 }> {
             constexpr operator geode::EditorBaseColor() const {
                 return geode::EditorBaseColor::Magenta;
             }
         } Magenta;
-        static constexpr struct : impl::ColBase<{ 255, 150, 200, 255 }> {
+        static constexpr struct : impl::ColBase<cocos2d::ccColor4B{255, 150, 200, 255 }> {
             constexpr operator geode::CircleBaseColor() const {
                 return geode::CircleBaseColor::Pink;
             }
