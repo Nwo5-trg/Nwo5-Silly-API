@@ -14,7 +14,7 @@ namespace nwo5::utils {
 
     template<typename T>
     requires std::is_floating_point_v<T>
-    std::string formatFloat(T val, int precision) {
+    std::string formatFloat(T val, int precision = 4) {
         if (!precision) {
             return std::to_string(static_cast<long>(std::round(val)));
         }
