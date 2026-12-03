@@ -57,25 +57,46 @@ namespace nwo5::ui {
         return Label::createRich(text, font);
     }
 
-    Setup<TextInput> input(CCSize size, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font) {
+    Setup<TextInput> input(CCSize size, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font, bool vanilla) {
         auto input = TextInput::create(size, placeholder.value_or(""), font);
         input->setCallback(std::move(callback));
+
+        if (vanilla) {
+            input->setOverflowMode(TextInput::OverflowMode::Scale);
+            input->setCaretColor({0, 0, 0, 150});
+            input->setCaretWidth(2.0f);
+        }
+        
         return input;
     }
-    Setup<TextInput> input(float width, float height, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font) {
+    Setup<TextInput> input(float width, float height, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font, bool vanilla) {
         return input({width, height}, std::move(placeholder), std::move(callback), font);
     }
-    Setup<TextInput> input(float width, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font) {
+    Setup<TextInput> input(float width, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font, bool vanilla) {
         auto input = TextInput::create(width, placeholder.value_or(""), font);
         input->setCallback(std::move(callback));
+
+        if (vanilla) {
+            input->setOverflowMode(TextInput::OverflowMode::Scale);
+            input->setCaretColor({0, 0, 0, 150});
+            input->setCaretWidth(2.0f);
+        }
+
         return input;
     }
-    Setup<TextInput> inputMultiline(CCSize size, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font) {
+    Setup<TextInput> inputMultiline(CCSize size, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font, bool vanilla) {
         auto input = TextInput::createMultiline(size, placeholder.value_or(""), font);
         input->setCallback(std::move(callback));
+
+        if (vanilla) {
+            input->setOverflowMode(TextInput::OverflowMode::Scale);
+            input->setCaretColor({0, 0, 0, 150});
+            input->setCaretWidth(2.0f);
+        }
+        
         return input;
     }
-    Setup<TextInput> inputMultiline(float width, float height, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font) {
+    Setup<TextInput> inputMultiline(float width, float height, std::optional<std::string> placeholder, TextInputCallback callback, ZStringView font, bool vanilla) {
         return inputMultiline({width, height}, std::move(placeholder), std::move(callback), font);
     }
 

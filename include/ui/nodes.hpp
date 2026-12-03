@@ -25,11 +25,11 @@ namespace nwo5::ui {
     SILLY_API_DLL Setup<geode::Label> labelRich(geode::ZStringView font = Font::Default);
     SILLY_API_DLL Setup<geode::Label> labelRich(geode::ZStringView text, geode::ZStringView font);
 
-    SILLY_API_DLL Setup<geode::TextInput> input(cocos2d::CCSize size, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt");
-    SILLY_API_DLL Setup<geode::TextInput> input(float width, float height, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt");
-    SILLY_API_DLL Setup<geode::TextInput> input(float width, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt");
-    SILLY_API_DLL Setup<geode::TextInput> inputMultiline(cocos2d::CCSize size, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt");
-    SILLY_API_DLL Setup<geode::TextInput> inputMultiline(float width, float height, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt");
+    SILLY_API_DLL Setup<geode::TextInput> input(cocos2d::CCSize size, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt", bool vanilla = true);
+    SILLY_API_DLL Setup<geode::TextInput> input(float width, float height, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt", bool vanilla = true);
+    SILLY_API_DLL Setup<geode::TextInput> input(float width, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt", bool vanilla = true);
+    SILLY_API_DLL Setup<geode::TextInput> inputMultiline(cocos2d::CCSize size, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt", bool vanilla = true);
+    SILLY_API_DLL Setup<geode::TextInput> inputMultiline(float width, float height, std::optional<std::string> placeholder = std::nullopt, TextInputCallback callback = {}, geode::ZStringView font = "bigFont.fnt", bool vanilla = true);
 
     SILLY_API_DLL Setup<cocos2d::CCMenu> menu(bool ignoreAnchor);
     SILLY_API_DLL Setup<cocos2d::CCMenu> menu(geode::Layout* layout = nullptr, bool ignoreAnchor = false);
