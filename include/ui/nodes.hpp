@@ -48,7 +48,7 @@ namespace nwo5::ui {
     SILLY_API_DLL Setup<geode::AxisLayoutOptions> axisOptions();
     SILLY_API_DLL Setup<geode::AnchorLayoutOptions> anchorOptions();
 
-    // SILLY_API_DLL Setup<geode::ButtonBackgroundSprite> buttonSprite(geode::ZStringView text, geode::ZStringView font, geode::ZStringView background = "GJ_button_01.png");
-    // SILLY_API_DLL Setup<geode::ButtonBackgroundSprite> buttonSprite(cocos2d::CCNode* node, geode::ZStringView background = "GJ_button_01.png");
-    // SILLY_API_DLL Setup<geode::ButtonBackgroundSprite> buttonSprite(cocos2d::CCNode* node, geode::ZStringView text, geode::ZStringView font, geode::ZStringView background = "GJ_button_01.png");
+    SILLY_API_DLL Setup<geode::ButtonBackgroundSprite> buttonBG(geode::ZStringView text, geode::ZStringView font = Font::Gold, geode::ZStringView background = "GJ_button_01.png");
+    SILLY_API_DLL Setup<geode::ButtonBackgroundSprite> buttonBG(cocos2d::CCNode* node, geode::ZStringView background = "GJ_button_01.png");
+    SILLY_API_DLL Setup<geode::ButtonBackgroundSprite> buttonBG(cocos2d::CCNode* node, geode::ZStringView text, geode::ZStringView font = Font::Gold, geode::ZStringView background = "GJ_button_01.png");
 }

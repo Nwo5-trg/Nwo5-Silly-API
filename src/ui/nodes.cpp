@@ -12,13 +12,13 @@ namespace nwo5::ui {
     Setup<Button> buttonFrame(ZStringView name, Function<void(Button*)> callback, float scale) {
         return Button::createWithNode(ui::frame(name).scale(scale), std::move(callback));
     }
-    Setup<Button> circleButton(CCNode* top, CircleBaseColor color, Function<void(Button*)> callback) {
+    Setup<Button> circleButton(CCNode* top, Function<void(Button*)> callback, CircleBaseColor color) {
         return Button::createWithNode(CircleButtonSprite::create(top, color), std::move(callback));
     }
-    Setup<Button> circleButtonSprite(ZStringView name, CircleBaseColor color, Function<void(Button*)> callback, float scale) {
+    Setup<Button> circleButtonSprite(ZStringView name, Function<void(Button*)> callback, CircleBaseColor color, float scale) {
         return Button::createWithNode(CircleButtonSprite::createWithSprite(name.c_str(), scale, color), std::move(callback));
     }
-    Setup<Button> circleButtonFrame(ZStringView name, CircleBaseColor color, Function<void(Button*)> callback, float scale) {
+    Setup<Button> circleButtonFrame(ZStringView name, Function<void(Button*)> callback, CircleBaseColor color, float scale) {
         return Button::createWithNode(CircleButtonSprite::createWithSpriteFrameName(name.c_str(), scale, color), std::move(callback));
     }
 
@@ -161,13 +161,13 @@ namespace nwo5::ui {
         return AnchorLayoutOptions::create();
     }
 
-    // Setup<geode::ButtonBackgroundSprite> buttonSprite(geode::ZStringView text, geode::ZStringView font, geode::ZStringView background) {
-    //     return geode::ButtonBackgroundSprite::create(text, font, background);
-    // }
-    // Setup<geode::ButtonBackgroundSprite> buttonSprite(cocos2d::CCNode* node, geode::ZStringView background) {
-    //     return geode::ButtonBackgroundSprite::createWithNode(node, background);
-    // }
-    // Setup<geode::ButtonBackgroundSprite> buttonSprite(cocos2d::CCNode* node, geode::ZStringView text, geode::ZStringView font, geode::ZStringView background) {
-    //     return geode::ButtonBackgroundSprite::createWithNodeLabel(node, text, font, background);
-    // }
+    Setup<geode::ButtonBackgroundSprite> buttonBG(geode::ZStringView text, geode::ZStringView font, geode::ZStringView background) {
+        return geode::ButtonBackgroundSprite::create(text, font, background);
+    }
+    Setup<geode::ButtonBackgroundSprite> buttonBG(cocos2d::CCNode* node, geode::ZStringView background) {
+        return geode::ButtonBackgroundSprite::createWithNode(node, background);
+    }
+    Setup<geode::ButtonBackgroundSprite> buttonBG(cocos2d::CCNode* node, geode::ZStringView text, geode::ZStringView font, geode::ZStringView background) {
+        return geode::ButtonBackgroundSprite::createWithNodeLabel(node, text, font, background);
+    }
 }

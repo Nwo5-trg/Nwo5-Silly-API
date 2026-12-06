@@ -1,3 +1,10 @@
+## v3.3.0
+**Added**
+- button bg creation functions
+
+**Fixed**
+some ui/node.hpp functions
+
 ## v3.2.0
 **Added**
 - a bunch of new utils
