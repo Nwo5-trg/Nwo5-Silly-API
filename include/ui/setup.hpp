@@ -177,14 +177,23 @@ namespace nwo5::ui {
 
             Setup<Node> scale(float scale) {
                 if constexpr (std::derived_from<Node, CCMenuItemSpriteExtra>) {
-                    m_node->getNormalImage()->setScale(scale);
-                    m_node->updateSprite();
+                    if (auto image = m_node->getNormalImage()) {
+                        image->setScale(scale);
+                        m_node->updateSprite();
+                    }
+                    else {
+                        m_node->setScale(scale);
+                    }
                 }
                 else if constexpr (std::derived_from<Node, geode::Button>) {
-                    auto image = m_node->getDisplayNode();
-                    image->setScale(scale);
-                    image->setPosition(image->getScaledContentSize() / 2);
-                    m_node->setContentSize(image->getScaledContentSize());
+                    if (auto image = m_node->getDisplayNode()) {
+                        image->setScale(scale);
+                        image->setPosition(image->getScaledContentSize() / 2);
+                        m_node->setContentSize(image->getScaledContentSize());
+                    }
+                    else {
+                        m_node->setScale(scale);
+                    }
                 }
                 else {
                     m_node->setScale(scale);
@@ -196,17 +205,27 @@ namespace nwo5::ui {
             }
             Setup<Node> scale(float x, float y) {
                 if constexpr (std::derived_from<Node, CCMenuItemSpriteExtra>) {
-                    auto image = m_node->getNormalImage();
-                    image->setScaleX(x);
-                    image->setScaleY(y);
-                    m_node->updateSprite();
+                    if (auto image = m_node->getNormalImage()) {
+                        image->setScaleX(x);
+                        image->setScaleY(y);
+                        m_node->updateSprite();
+                    }
+                    else {
+                        m_node->setScaleX(x);
+                        m_node->setScaleY(y);
+                    }
                 }
                 else if constexpr (std::derived_from<Node, geode::Button>) {
-                    auto image = m_node->getDisplayNode();
-                    image->setScaleX(x);
-                    image->setScaleY(y);
-                    image->setPosition(image->getScaledContentSize() / 2);
-                    m_node->setContentSize(image->getScaledContentSize());
+                    if (auto image = m_node->getDisplayNode()) {
+                        image->setScaleX(x);
+                        image->setScaleY(y);
+                        image->setPosition(image->getScaledContentSize() / 2);
+                        m_node->setContentSize(image->getScaledContentSize());
+                    }
+                    else {
+                        m_node->setScaleX(x);
+                        m_node->setScaleY(y);
+                    }
                 }
                 else {
                     m_node->setScaleX(x);
@@ -216,14 +235,23 @@ namespace nwo5::ui {
             }
             Setup<Node> scaleX(float x) {
                 if constexpr (std::derived_from<Node, CCMenuItemSpriteExtra>) {
-                    m_node->getNormalImage()->setScaleX(x);
-                    m_node->updateSprite();
+                    if (auto image = m_node->getNormalImage()) {
+                        image->setScaleX(x);
+                        m_node->updateSprite();
+                    }
+                    else {
+                        m_node->setScaleX(x);
+                    }
                 }
                 else if constexpr (std::derived_from<Node, geode::Button>) {
-                    auto image = m_node->getDisplayNode();
-                    image->setScaleX(x);
-                    image->setPosition(image->getScaledContentSize() / 2);
-                    m_node->setContentSize(image->getScaledContentSize());
+                    if (auto image = m_node->getDisplayNode()) {
+                        image->setScaleX(x);
+                        image->setPosition(image->getScaledContentSize() / 2);
+                        m_node->setContentSize(image->getScaledContentSize());
+                    }
+                    else {
+                        m_node->setScaleX(x);
+                    }
                 }
                 else {
                     m_node->setScaleX(x);
@@ -235,14 +263,23 @@ namespace nwo5::ui {
             }
             Setup<Node> scaleY(float y) {
                 if constexpr (std::derived_from<Node, CCMenuItemSpriteExtra>) {
-                    m_node->getNormalImage()->setScaleY(y);
-                    m_node->updateSprite();
+                    if (auto image = m_node->getNormalImage()) {
+                        image->setScaleY(y);
+                        m_node->updateSprite();
+                    }
+                    else {
+                        m_node->setScaleY(y);
+                    }
                 }
                 else if constexpr (std::derived_from<Node, geode::Button>) {
-                    auto image = m_node->getDisplayNode();
-                    image->setScaleY(y);
-                    image->setPosition(image->getScaledContentSize() / 2);
-                    m_node->setContentSize(image->getScaledContentSize());
+                    if (auto image = m_node->getDisplayNode()) {
+                        image->setScaleY(y);
+                        image->setPosition(image->getScaledContentSize() / 2);
+                        m_node->setContentSize(image->getScaledContentSize());
+                    }
+                    else {
+                        m_node->setScaleY(y);
+                    }
                 }
                 else {
                     m_node->setScaleY(y);
