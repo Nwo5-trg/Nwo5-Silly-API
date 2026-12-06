@@ -1,6 +1,7 @@
 ## v3.3.1
 **Fixed**
 - null check
+- make vanilla inputs actually look vanilla
 
 ## v3.3.0
 **Added**

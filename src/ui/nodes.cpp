@@ -63,7 +63,9 @@ namespace nwo5::ui {
 
         if (vanilla) {
             input->setOverflowMode(TextInput::OverflowMode::Scale);
-            input->setCaretColor({0, 0, 0, 150});
+            input->getBGSprite()->setScaleMultiplier(0.25f);
+            input->setPadding({2.0f, 3.0f});
+            input->setCaretColor({200, 200, 200, 255});
             input->setCaretWidth(2.0f);
         }
         
@@ -78,7 +80,9 @@ namespace nwo5::ui {
 
         if (vanilla) {
             input->setOverflowMode(TextInput::OverflowMode::Scale);
-            input->setCaretColor({0, 0, 0, 150});
+            input->getBGSprite()->setScaleMultiplier(0.25f);
+            input->setPadding({2.0f, 3.0f});
+            input->setCaretColor({200, 200, 200, 255});
             input->setCaretWidth(2.0f);
         }
 
@@ -90,7 +94,9 @@ namespace nwo5::ui {
 
         if (vanilla) {
             input->setOverflowMode(TextInput::OverflowMode::Scale);
-            input->setCaretColor({0, 0, 0, 150});
+            input->getBGSprite()->setScaleMultiplier(0.25f);
+            input->setPadding({2.0f, 3.0f});
+            input->setCaretColor({200, 200, 200, 255});
             input->setCaretWidth(2.0f);
         }
         
