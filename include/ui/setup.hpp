@@ -773,8 +773,14 @@ namespace nwo5::ui {
                 return m_node;
             }
 
-            Setup<Node> fontScale(float scale) {
+            Setup<Node> fontScale(float scale, bool setPlaceholderScale = true) {
                 m_node->setFontScale(scale);
+                m_node->setPlaceholderScale(scale);
+                return m_node;
+            }
+
+            Setup<Node> placeholderScale(float scale) {
+                m_node->setPlaceholderScale(scale);
                 return m_node;
             }
 
@@ -1059,7 +1065,7 @@ namespace nwo5::ui {
             }
 
             Setup<Node> string(geode::ZStringView text) {
-                m_node->setString(text.c_str());
+                m_node->setString(text);
                 return m_node;
             }
             Setup<Node> font(geode::ZStringView font) {
