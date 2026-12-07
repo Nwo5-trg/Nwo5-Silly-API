@@ -881,12 +881,12 @@ namespace nwo5::ui {
 
         $class_setup(cocos2d::CCLabelProtocol, (!std::derived_from<Node, geode::Label>)) {
             Setup<Node> text(geode::ZStringView string) requires (!std::derived_from<Node, geode::Label>) {
-                m_node->setString(string);
+                m_node->setString(string.c_str());
 
                 return m_node;
             }
             Setup<Node> string(geode::ZStringView string) requires (!std::derived_from<Node, geode::Label>) {
-                m_node->setString(string);
+                m_node->setString(string.c_str());
 
                 return m_node;
             }
