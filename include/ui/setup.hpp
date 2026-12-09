@@ -1158,7 +1158,8 @@ namespace nwo5::ui {
           public impl::SetupBase<geode::Toggler, Node>,
           public impl::SetupBase<geode::AxisLayout, Node>,
           public impl::SetupBase<geode::AxisLayoutOptions, Node>,
-          public impl::SetupBase<geode::AnchorLayoutOptions, Node>
+          public impl::SetupBase<geode::AnchorLayoutOptions, Node>,
+          public impl::SetupBase<geode::ButtonBackgroundSprite, Node>,
     {
     protected:
         Node* m_node;
