@@ -1,4 +1,7 @@
-## v3.3.1
+## v3.4.0
+**Added**
+- font setup function
+
 **Fixed**
 - null check
 - make vanilla inputs actually look vanilla

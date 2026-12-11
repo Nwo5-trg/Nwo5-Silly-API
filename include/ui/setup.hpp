@@ -823,7 +823,17 @@ namespace nwo5::ui {
                 }
 
                 return m_node;
-            } 
+            }
+
+            Setup<Node> font(geode::ZStringView font, bool validate = true) {
+                m_node->setFont(font);
+                
+                if (validate) {
+                    m_node->validate();
+                }
+
+                return m_node;
+            }
 
             Setup<Node> alignment(geode::Label::Alignment alignment, bool validate = true) {
                 m_node->setAlignment(alignment);
