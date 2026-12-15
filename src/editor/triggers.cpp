@@ -48,6 +48,7 @@ namespace nwo5::editor::trigger {
             case ObjectID::TimeControlTrigger: [[__fallthrough__]];
             case ObjectID::PersistentItemSetupTrigger: [[__fallthrough__]];
             case ObjectID::PercentTrigger: [[__fallthrough__]];
+            case ObjectID::CounterLabel: [[__fallthrough__]];
             case ObjectID::CollisionBlock: [[__fallthrough__]];
             case ObjectID::CollisionTrigger: return static_cast<EffectGameObject*>(obj)->m_itemID;
             case ObjectID::StaticCameraTrigger: return static_cast<EffectGameObject*>(obj)->m_centerGroupID;
@@ -112,6 +113,7 @@ namespace nwo5::editor::trigger {
             case ObjectID::TimeControlTrigger: [[__fallthrough__]];
             case ObjectID::PersistentItemSetupTrigger: [[__fallthrough__]];
             case ObjectID::PercentTrigger: [[__fallthrough__]];
+            case ObjectID::CounterLabel: [[__fallthrough__]];
             case ObjectID::CollisionBlock: [[__fallthrough__]];
             case ObjectID::CollisionTrigger: {
                 static_cast<EffectGameObject*>(obj)->m_itemID = val;

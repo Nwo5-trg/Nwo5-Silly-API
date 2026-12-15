@@ -1,3 +1,7 @@
+## v3.4.1
+**Fixed**
+- triggers header whats new
+
 ## v3.4.0
 **Added**
 - font setup function
