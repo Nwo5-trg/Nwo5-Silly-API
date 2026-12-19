@@ -582,13 +582,14 @@ namespace nwo5::editor::object {
         CCPoint max = {std::numeric_limits<float>::lowest(), std::numeric_limits<float>::lowest()};
 
         for (auto obj : objs) {
-            const auto pos = obj->getRealPosition();
+            const float x = obj->m_positionX;
+            const float y = obj->m_positionY;
             const auto size = addSize ? obj->getScaledContentSize() / 2 : CCSizeZero;
 
-            min.x = std::min(min.x, pos.x - size.width);
-            min.y = std::min(min.y, pos.y - size.height);
-            max.x = std::max(max.x, pos.x + size.width);
-            max.y = std::max(max.y, pos.y + size.height);
+            min.x = std::min(min.x, x - size.width);
+            min.y = std::min(min.y, y - size.height);
+            max.x = std::max(max.x, x + size.width);
+            max.y = std::max(max.y, y + size.height);
         }
 
         return {min, max - min};
@@ -602,13 +603,14 @@ namespace nwo5::editor::object {
         CCPoint max = {std::numeric_limits<float>::lowest(), std::numeric_limits<float>::lowest()};
 
         for (auto obj : CCArrayExt<GameObject*>(objs)) {
-            const auto pos = obj->getRealPosition();
+            const float x = obj->m_positionX;
+            const float y = obj->m_positionY;
             const auto size = addSize ? obj->getScaledContentSize() / 2 : CCSizeZero;
 
-            min.x = std::min(min.x, pos.x - size.width);
-            min.y = std::min(min.y, pos.y - size.height);
-            max.x = std::max(max.x, pos.x + size.width);
-            max.y = std::max(max.y, pos.y + size.height);
+            min.x = std::min(min.x, x - size.width);
+            min.y = std::min(min.y, y - size.height);
+            max.x = std::max(max.x, x + size.width);
+            max.y = std::max(max.y, y + size.height);
         }
 
         return {min, max - min};
@@ -630,12 +632,13 @@ namespace nwo5::editor::object {
         CCPoint max = {std::numeric_limits<float>::lowest(), std::numeric_limits<float>::lowest()};
 
         for (auto obj : objs) {
-            const auto pos = obj->getRealPosition();
+            const float x = obj->m_positionX;
+            const float y = obj->m_positionY;
 
-            min.x = std::min(min.x, pos.x);
-            min.y = std::min(min.y, pos.y);
-            max.x = std::max(max.x, pos.x);
-            max.y = std::max(max.y, pos.y);
+            min.x = std::min(min.x, x);
+            min.y = std::min(min.y, y);
+            max.x = std::max(max.x, x);
+            max.y = std::max(max.y, y);
         }
 
         return (min + max) / 2;
@@ -657,12 +660,13 @@ namespace nwo5::editor::object {
         CCPoint max = {std::numeric_limits<float>::lowest(), std::numeric_limits<float>::lowest()};
 
         for (auto obj : CCArrayExt<GameObject*>(objs)) {
-            const auto pos = obj->getRealPosition();
+            const float x = obj->m_positionX;
+            const float y = obj->m_positionY;
 
-            min.x = std::min(min.x, pos.x);
-            min.y = std::min(min.y, pos.y);
-            max.x = std::max(max.x, pos.x);
-            max.y = std::max(max.y, pos.y);
+            min.x = std::min(min.x, x);
+            min.y = std::min(min.y, y);
+            max.x = std::max(max.x, x);
+            max.y = std::max(max.y, y);
         }
 
         return (min + max) / 2;

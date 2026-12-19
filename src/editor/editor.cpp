@@ -420,15 +420,4 @@ namespace nwo5::editor {
         
         impl::getFakePauseLayer()->saveLevel();
     }
-
-    void updateEditorTabButtons() {
-        if (notLoaded(LoadedType::Editor)) {
-            return;
-        }
-
-        ui()->m_editButtonBar->reloadItems(
-            GameManager::get()->getIntGameVariable(GameVar::EditorButtonsPerRow),
-            GameManager::get()->getIntGameVariable(GameVar::EditorButtonRows)
-        );
-    }
 }

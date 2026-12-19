@@ -3,6 +3,26 @@
 using namespace geode::prelude;
 
 namespace nwo5::editor::selection {
+    namespace impl {
+        void removeObject(GameObject* obj, bool undo) {
+            if (notLoaded(LoadedType::Editor)) {
+                return;
+            }
+            
+            if (undo) {
+                ui()->createUndoSelectObject(false);
+            }
+
+            obj->deselectObject();
+
+            if (ui()->m_selectedObject == obj) {
+                ui()->m_selectedObject = nullptr;
+            }
+            
+            ui()->m_selectedObjects->removeObject(obj, false);
+        }
+    }
+
     void add(GameObject* obj, bool undo, bool useFilter, bool alsoCheckLayers, bool applyLinkControls) {
         if (notLoaded(LoadedType::Editor) || (useFilter && alsoCheckLayers && !editor::object::canSelectLayer(obj))) {
             return;
@@ -24,7 +44,7 @@ namespace nwo5::editor::selection {
         add(CCArrayExt(objs).inner(), undo, useFilter, alsoCheckLayers);
     }
     void add(cocos2d::CCArray* objs, bool undo, bool useFilter, bool alsoCheckLayers, bool applyLinkControls) {
-        if (notLoaded(LoadedType::Editor)) {
+        if (notLoaded(LoadedType::Editor) || !objs->count()) {
             return;
         }
         
@@ -79,7 +99,7 @@ namespace nwo5::editor::selection {
         set(CCArrayExt(objs).inner(), undo, useFilter, alsoCheckLayers);
     }
     void set(cocos2d::CCArray* objs, bool undo, bool useFilter, bool alsoCheckLayers, bool applyLinkControls) {
-        if (notLoaded(LoadedType::Editor)) {
+        if (notLoaded(LoadedType::Editor) || !objs->count()) {
             return;
         }
         
@@ -140,21 +160,9 @@ namespace nwo5::editor::selection {
         remove(get(), undo);
     }
     void remove(GameObject* obj, bool undo) {
-        if (notLoaded(LoadedType::Editor)) {
-            return;
-        }
-        
-        if (undo) {
-            ui()->createUndoSelectObject(false);
-        }
+        impl::removeObject(obj, undo);
 
-        obj->deselectObject();
-
-        if (ui()->m_selectedObject == obj) {
-            ui()->m_selectedObject = nullptr;
-        }
-        
-        ui()->m_selectedObjects->removeObject(obj, false);
+        ObjectsDeselectedEvent().send(CCArray::createWithObject(obj));
     }
     void remove(std::span<GameObject* const> objs, bool undo) {
         if (notLoaded(LoadedType::Editor)) {
@@ -166,8 +174,10 @@ namespace nwo5::editor::selection {
         }
 
         for (auto obj : objs) {
-            remove(obj);
+            impl::removeObject(obj, false);
         }
+
+        ObjectsDeselectedEvent().send(CCArrayExt(objs).inner());
     }
     void remove(cocos2d::CCArray* objs, bool undo) {
         if (notLoaded(LoadedType::Editor)) {
@@ -179,8 +189,10 @@ namespace nwo5::editor::selection {
         }
 
         for (auto obj : CCArrayExt<GameObject*>(objs)) {
-            remove(obj);
+            impl::removeObject(obj, false);
         }
+
+        ObjectsDeselectedEvent().send(objs);
     }
 
     void repairColors(std::span<GameObject* const> objs) {

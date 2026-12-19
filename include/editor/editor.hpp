@@ -148,6 +148,6 @@ namespace nwo5::editor {
     /// @note does nothing if playtesting
     SILLY_API_DLL void save();
 
-    /// reload editbuttonbar
+    /// @warning does nothing, will be removed next breaking version
     SILLY_API_DLL void updateEditorTabButtons();
 }

@@ -1,18 +1,29 @@
+## v3.4.2
+**Fixed**
+
+- noop updateeditorbuttons cuz its useless
+- some bounding box stuff (abi break but thats fineeee)
+- deselect events not working with editor::selection::remove/clear functions
+
 ## v3.4.1
 **Fixed**
+
 - triggers header whats new
 
 ## v3.4.0
 **Added**
+
 - font setup function
 
 **Fixed**
+
 - null check
 - make vanilla inputs actually look vanilla
 - button bg in setup
 
 ## v3.3.0
 **Added**
+
 - button bg creation functions
 
 **Fixed**
@@ -20,6 +31,7 @@ some ui/node.hpp functions
 
 ## v3.2.0
 **Added**
+
 - a bunch of new utils
 - some utils for modifiers/some utils functions in general
 - stripped down readme docs a lot but also updated them
@@ -27,21 +39,26 @@ some ui/node.hpp functions
 - back objectinsection stuff that i removed for some reason
 
 **Changed**
+
 - reorganized some utils headers and technically some abi breaks but shouldnt fuck up any mods on the index
 - as part of that make a lot of small util functions inline so hopefully they can get optimized
 
 **Fixed**
+
 - scaling geode::Buttons
 
 **Removed**
+
 - trigger name constants in favour of object ids absolute added
 
 ## v3.1.0
 **Added**
+
 - more slider node setup functions
 - listen method to SettingCache
 
 **Fixed**
+
 - .string/.text with geode::labels in setup
 
 ## v3.0.0
@@ -55,6 +72,7 @@ some ui/node.hpp functions
 - a bunch of setup functions
 
 **Changed**
+
 - all ui button functions return geode::Button now (and toggler functions return geode::Toggler)
 - moved ui::sprite/frame to ui::resources::sprite/frame
 - renamed ui::spr/sprFrame to ui::sprite/frame
