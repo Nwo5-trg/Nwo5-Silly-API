@@ -399,12 +399,16 @@ namespace nwo5::editor {
 
     cocos2d::CCPoint snappedPos(cocos2d::CCPoint pos, std::optional<int> id, float gridSize) {
         const auto offset = offsetForKey(id.value_or(1));
-        pos -= offset;
-        gridSize *= (editor::object::size(id.value_or(1)) / gridSize);
+        const auto scale = editor::object::size(id.value_or(1)) / 30.0f;
 
-        return CCPoint{
-            (std::floor(pos.x / gridSize) + 0.5f) * gridSize,
-            (std::floor(pos.y / gridSize) + 0.5f) * gridSize
+        gridSize *= scale;
+        pos -= offset;
+
+        const auto originOffset = (30.0f * scale - gridSize) / 2.0f;
+
+        return cocos2d::CCPoint {
+            (std::floor((pos.x - originOffset) / gridSize) + 0.5f) * gridSize + originOffset,
+            (std::floor((pos.y - originOffset) / gridSize) + 0.5f) * gridSize + originOffset
         } + offset;
     }
     cocos2d::CCPoint snappedPos(GameObject* obj, float gridSize) {
