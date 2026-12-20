@@ -1,3 +1,8 @@
+## v3.4.3
+**Fixed**
+
+- snapped pos with non 30 grid size
+
 ## v3.4.2
 **Fixed**
 
