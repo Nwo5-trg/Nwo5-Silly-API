@@ -1,3 +1,8 @@
+## v3.4.4
+**Fixed**
+
+- im dumb
+
 ## v3.4.3
 **Fixed**
 
