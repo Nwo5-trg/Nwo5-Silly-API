@@ -37,7 +37,7 @@ namespace nwo5::utils {
 
 
 
-        /// check if current node has id (and optionally typeinfo cast)
+        /// check if current node has id (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> id(geode::ZStringView id) {
@@ -51,7 +51,7 @@ namespace nwo5::utils {
                 return m_node;
             }
         }
-        /// check if current node has tag (and optionally typeinfo cast)
+        /// check if current node has tag (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> tag(int tag) {
@@ -66,7 +66,7 @@ namespace nwo5::utils {
             }
         }
 
-        /// typeinfo cast current node
+        /// check if type matches
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> type() {
@@ -76,12 +76,18 @@ namespace nwo5::utils {
 
             return geode::cast::typeinfo_cast<T*>(m_node);
         }
+        /// alias for type()
+        template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
+        requires std::derived_from<T, cocos2d::CCNode>
+        Query<T> as() {
+            return type<T>();
+        }
 
-        /// check if current node matches predicate (and optionally typeinfo cast)
+        /// check if current node matches predicate (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>, std::predicate<T*> Callback>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> predicate(Callback&& predicate) {
-            if (!m_node) {
+            if (!m_node || !predicate) {
                 return nullptr;
             }
 
@@ -105,7 +111,7 @@ namespace nwo5::utils {
             return nullptr;
         }
 
-        /// check if current node has x amount of children (and optionally typeinfo cast)
+        /// check if current node has x amount of children (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> childrenCount(size_t count) {
@@ -120,7 +126,7 @@ namespace nwo5::utils {
             }
         }
 
-        /// check if current node has sprite name (and optionally typeinfo cast)
+        /// check if current node has sprite name (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCSprite, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCSprite>
         Query<T> sprite(geode::ZStringView spriteName) {
@@ -130,7 +136,7 @@ namespace nwo5::utils {
 
             return geode::cast::typeinfo_cast<T*>(m_node);
         }
-        /// check if current node has sprite frame name (and optionally typeinfo cast)
+        /// check if current node has sprite frame name (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCSprite, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCSprite>
         Query<T> frame(geode::ZStringView spriteFrameName) {
@@ -141,7 +147,7 @@ namespace nwo5::utils {
             return geode::cast::typeinfo_cast<T*>(m_node);
         }
 
-        /// check if current node matches string using cclabelprotocol (and optionally typeinfo cast)
+        /// check if current node matches string using cclabelprotocol (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCLabelProtocol, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCLabelProtocol>
         Query<T> string(geode::ZStringView string) {
@@ -162,7 +168,7 @@ namespace nwo5::utils {
 
 
 
-        /// find child node with id (and optionally typeinfo cast)
+        /// find child node with id (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> byID(geode::ZStringView id) {
@@ -191,7 +197,7 @@ namespace nwo5::utils {
 
             return nullptr;
         }
-        /// find child node with tag (and optionally typeinfo cast)
+        /// find child node with tag (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> byTag(int tag) {
@@ -221,7 +227,7 @@ namespace nwo5::utils {
             return nullptr;
         }
 
-        /// find child node by type
+        /// find child node by type 
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> byType(size_t index = 0) {
@@ -242,7 +248,7 @@ namespace nwo5::utils {
             return typeinfo_cast<T*>(m_node->template getChildByType<cocos2d::CCNode>(index));
         }
 
-        /// find child that matches predicate (and optionally typeinfo cast)
+        /// find child that matches predicate (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCNode, typename T = std::remove_pointer_t<ImplT>, std::predicate<T*> Callback>
         requires std::derived_from<T, cocos2d::CCNode>
         Query<T> byPredicate(Callback&& predicate) {
@@ -276,7 +282,7 @@ namespace nwo5::utils {
             return nullptr;
         }
 
-        /// find child with sprite name (and optionally typeinfo cast)
+        /// find child with sprite name (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCSprite, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCSprite>
         Query<T> bySprite(geode::ZStringView spriteName) {
@@ -300,7 +306,7 @@ namespace nwo5::utils {
 
             return nullptr;
         }
-        /// find child with sprite frame name (and optionally typeinfo cast)
+        /// find child with sprite frame name (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCSprite, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCSprite>
         Query<T> byFrame(geode::ZStringView spriteFrameName) {
@@ -325,7 +331,7 @@ namespace nwo5::utils {
             return nullptr;
         }
 
-        /// find child that matches string using cclabelprotocol (and optionally typeinfo cast)
+        /// find child that matches string using cclabelprotocol (and optionally check if type matches)
         template<typename ImplT = cocos2d::CCLabelProtocol, typename T = std::remove_pointer_t<ImplT>>
         requires std::derived_from<T, cocos2d::CCLabelProtocol>
         Query<T> byString(geode::ZStringView string) {

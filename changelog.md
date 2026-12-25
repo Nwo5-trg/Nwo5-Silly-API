@@ -1,3 +1,13 @@
+## v3.5.0
+**Added**
+
+- paging utils
+- noexcept to small helpers cuz y not
+
+**Changed**
+
+- made query docs a bit clearer
+
 ## v3.4.4
 **Fixed**
 

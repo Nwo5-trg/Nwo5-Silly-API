@@ -105,7 +105,7 @@ namespace nwo5::utils {
     /// @note i dont guarantee safty i js guarantee the compiler stfu
     template<typename After, typename Before>
     requires (std::is_arithmetic_v<After> || std::is_scoped_enum_v<After>) && (std::is_arithmetic_v<Before> || std::is_scoped_enum_v<Before>)
-    constexpr After enum_cast(Before val) {
+    constexpr After enum_cast(Before val) noexcept {
         if constexpr (std::is_scoped_enum_v<Before>) {
             return static_cast<After>(std::to_underlying(val));
         }
@@ -114,7 +114,7 @@ namespace nwo5::utils {
         }
     }
 
-    constexpr cocos2d::CCRect rectOverlap(const cocos2d::CCRect& a, const cocos2d::CCRect& b) {
+    constexpr cocos2d::CCRect rectOverlap(const cocos2d::CCRect& a, const cocos2d::CCRect& b) noexcept {
         const cocos2d::CCPoint pointA{std::max(a.getMinX(), b.getMinX()), std::max(a.getMinY(), b.getMinY())};
         const cocos2d::CCPoint pointB{std::min(a.getMaxX(), b.getMaxX()), std::min(a.getMaxY(), b.getMaxY())};
 
@@ -125,7 +125,7 @@ namespace nwo5::utils {
         return cocos2d::CCRectZero;
     }
 
-    constexpr cocos2d::CCPoint getLineCut(cocos2d::CCPoint start, cocos2d::CCRect rect) {
+    constexpr cocos2d::CCPoint getLineCut(cocos2d::CCPoint start, cocos2d::CCRect rect) noexcept {
         const auto direction = ((rect.origin + rect.size / 2) - start);
         auto intersection = start + direction;
         float cutAt = 1.0f;
@@ -161,7 +161,7 @@ namespace nwo5::utils {
         return intersection;
     }
 
-    constexpr uint32_t hashInt(uint32_t val, uint32_t offset = 0) {
+    constexpr uint32_t hashInt(uint32_t val, uint32_t offset = 0) noexcept {
         val ^= offset + 0x9e3779b9;
         val = (val ^ 61) ^ (val >> 16);
         val += (val << 3);
@@ -170,6 +170,18 @@ namespace nwo5::utils {
         val ^= (val >> 15);
         
         return val;
+    }
+
+    /// inclusive min/max
+    constexpr size_t nextIndex(size_t index, size_t max, size_t min = 0) noexcept {
+        return index >= max ? min : index + 1;
+    }
+    /// inclusive min/max
+    constexpr size_t prevIndex(size_t index, size_t max, size_t min = 0) noexcept {
+        return index <= min ? max : index - 1;
+    }
+    constexpr size_t stepIndex(bool up, size_t index, size_t max, size_t min = 0) noexcept {
+        return up ? nextIndex(index, max, min) : prevIndex(index, max, min);
     }
 
     // very unnecessary template shenanigans but fun :33333
