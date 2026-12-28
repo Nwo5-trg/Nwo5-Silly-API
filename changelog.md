@@ -1,3 +1,8 @@
+## v3.5.1
+**Fixed**
+
+- advanced follow trigger trigger type in triggers.hpp
+
 ## v3.5.0
 **Added**
 

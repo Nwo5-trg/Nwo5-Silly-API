@@ -322,7 +322,7 @@ namespace nwo5::editor::trigger {
             false, false, LabelType::Target,
             {204, 255, 199}, Category::Other
         };
-        using TriggerType = EffectGameObject;
+        using TriggerType = AdvancedFollowTriggerObject;
         static constexpr auto note = "follow gid is center";
     };
     template<> struct impl::Trigger<ObjectID::EditAdvancedFollowTrigger> {
@@ -331,7 +331,7 @@ namespace nwo5::editor::trigger {
             false, false, LabelType::Target,
             {204, 255, 199}, Category::Other
         };
-        using TriggerType = EffectGameObject;
+        using TriggerType = AdvancedFollowTriggerObject;
     };
     template<> struct impl::Trigger<ObjectID::ReTargetAdvancedFollowTrigger> {
         static constexpr TriggerInfo info{
@@ -339,7 +339,7 @@ namespace nwo5::editor::trigger {
             false, false, LabelType::None,
             {204, 255, 199}, Category::Other
         };
-        using TriggerType = EffectGameObject;
+        using TriggerType = AdvancedFollowTriggerObject;
         static constexpr auto note = "follow gid is center";
     };
     template<> struct impl::Trigger<ObjectID::AreaMoveTrigger> {
