@@ -9,6 +9,8 @@ namespace nwo5::editor::object {
         SILLY_API_DLL GameObject* createObject(int id, cocos2d::CCPoint pos, geode::ZStringView args, bool undo = false);
         SILLY_API_DLL GameObject* createObject(geode::ZStringView str, bool undo = false);
         SILLY_API_DLL cocos2d::CCArray* createObjects(geode::ZStringView str, bool undo = false);
+        
+        SILLY_API_DLL void flipObjects(cocos2d::CCArray* objs, bool y);
     }
     
     /// get obj string
@@ -145,6 +147,18 @@ namespace nwo5::editor::object {
     /// @note pretty much js a decomp of CustomizeObjectLayer::updateSelected
     SILLY_API_DLL void setDetailColor(GameObject* obj, int color);
     SILLY_API_DLL bool hasColor(GameObject* obj, int color, bool primary);
+
+    enum class Flip {
+        None,
+        X,
+        Y,
+        XY
+    };
+
+    SILLY_API_DLL Flip flip(GameObject* obj);
+    SILLY_API_DLL void setFlip(GameObject* obj, Flip flip, bool undo = false);
+    SILLY_API_DLL void setFlip(std::span<GameObject* const> objs, Flip flip, bool undo = false);
+    SILLY_API_DLL void setFlip(cocos2d::CCArray* objs, Flip flip, bool undo = false);
     
     /// get obj id
     /// @returns obj id

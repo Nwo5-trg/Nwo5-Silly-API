@@ -8,7 +8,7 @@ using namespace geode::prelude;
 namespace nwo5::editor::object {
     namespace impl {
         // ty alpha
-        static cocos2d::CCArray* createObjectsFromString(std::string const& str, bool undo) {
+        static CCArray* createObjectsFromString(std::string const& str, bool undo) {
             if (str == " " || str.empty()) {
                 return nullptr;
             }
@@ -76,7 +76,7 @@ namespace nwo5::editor::object {
                 return arr ? static_cast<GameObject*>(arr->firstObject()) : nullptr;
             }
         }
-        GameObject* createObject(int id, CCPoint pos, geode::ZStringView args, bool undo) {
+        GameObject* createObject(int id, CCPoint pos, ZStringView args, bool undo) {
             auto arr = createObjectsFromString(
                 fmt::format(
                     "1,{},2,{},3,{},{}", id, pos.x, pos.y, args.view().starts_with(',') ? args.view().substr(1) : args.view()
@@ -85,13 +85,38 @@ namespace nwo5::editor::object {
 
             return arr ? static_cast<GameObject*>(arr->firstObject()) : nullptr;
         }
-        GameObject* createObject(geode::ZStringView str, bool undo) {
+        GameObject* createObject(ZStringView str, bool undo) {
             auto arr = createObjectsFromString(str, undo);
 
             return arr ? static_cast<GameObject*>(arr->firstObject()) : nullptr;
         }
-        CCArray* createObjects(geode::ZStringView str, bool undo) {
+        CCArray* createObjects(ZStringView str, bool undo) {
             return createObjectsFromString(str, undo);
+        }
+
+        void flipObjects(CCArray* objs, bool y) {
+            if (!objs->count()) {
+                return;
+            }
+            
+            if (y) {
+                #ifdef GEODE_IS_ARM_MAC
+                    reinterpret_cast<void(*)(EditorUI*, CCArray*)>(base::get() + 0x54e444)(ui(), objs);
+                #elifdef GEODE_IS_INTEL_MAC
+                    reinterpret_cast<void(*)(EditorUI*, CCArray*)>(base::get() + 0x60f300)(ui(), objs);
+                #else
+                    ui()->flipObjectsY(objs);
+                #endif
+            }
+            else {
+                #ifdef GEODE_IS_ARM_MAC
+                    reinterpret_cast<void(*)(EditorUI*, CCArray*)>(base::get() + 0x54e2a4)(ui(), objs);
+                #elifdef GEODE_IS_INTEL_MAC
+                    reinterpret_cast<void(*)(EditorUI*, CCArray*)>(base::get() + 0x60f130)(ui(), objs);
+                #else
+                    ui()->flipObjectsX(objs);
+                #endif
+            }
         }
     }
 
@@ -450,6 +475,96 @@ namespace nwo5::editor::object {
         auto col = primary ? obj->m_baseColor : obj->m_detailColor;
 
         return col && color == (col->m_colorID ? col->m_colorID : col->m_defaultColorID);
+    }
+
+    Flip flip(GameObject* obj) {
+        if (obj->m_isFlipX && obj->m_isFlipY) {
+            return Flip::XY;
+        }
+        else if (obj->m_isFlipX) {
+            return Flip::X;
+        }
+        else if (obj->m_isFlipY) {
+            return Flip::Y;
+        }
+        else {
+            return Flip::None;
+        }
+    }
+    void setFlip(GameObject* obj, Flip flip, bool undo) {
+        if (notLoaded(LoadedType::Editor)) {
+            return;
+        }
+
+        const auto selected = std::ranges::contains(selection::getExt(), obj);
+
+        if (!selected) {
+            selection::add(obj);
+        }  
+
+        if (undo) {
+            editor::impl::createUndoObject(UndoCommand::Transform);
+        }  
+
+        switch (flip) {
+            case Flip::X: {
+                impl::flipObjects(selection::get(), false);
+            break; }
+            case Flip::Y: {
+                impl::flipObjects(selection::get(), true);
+            break; }
+            case Flip::XY: {
+                impl::flipObjects(selection::get(), false);
+                impl::flipObjects(selection::get(), true);
+            break; }
+            default: break;
+        }
+
+        if (!selected) {
+            selection::remove(obj);
+        }
+    }
+    void setFlip(std::span<GameObject* const> objs, Flip flip, bool undo) {
+        setFlip(CCArrayExt(objs).inner(), flip, undo);
+    }
+    void setFlip(CCArray* objs, Flip flip, bool undo) {
+        if (notLoaded(LoadedType::Editor)) {
+            return;
+        }
+
+        auto unselected = CCArray::createWithCapacity(objs->count());
+
+        for (auto obj : CCArrayExt<GameObject*>(objs)) {
+            if (!std::ranges::contains(selection::getExt(), obj)) {
+                unselected->addObject(objs);
+            }
+        }
+
+        if (unselected->count()) {
+            editor::selection::add(unselected);
+        }
+
+        if (undo) {
+            editor::impl::createUndoObject(UndoCommand::Transform);
+        }  
+
+        switch (flip) {
+            case Flip::X: {
+                impl::flipObjects(selection::get(), false);
+            break; }
+            case Flip::Y: {
+                impl::flipObjects(selection::get(), true);
+            break; }
+            case Flip::XY: {
+                impl::flipObjects(selection::get(), false);
+                impl::flipObjects(selection::get(), true);
+            break; }
+            default: break;
+        }
+
+        if (unselected->count()) {
+            editor::selection::remove(unselected);
+        }
     }
 
     int id(GameObject* obj) {

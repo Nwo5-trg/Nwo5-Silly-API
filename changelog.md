@@ -1,4 +1,12 @@
-## v3.5.1
+## v3.6.0
+**Added**
+
+- flip object utils
+
+**Removed**
+
+- dumb functions i only ever used (abi breaks are my passion)
+
 **Fixed**
 
 - advanced follow trigger trigger type in triggers.hpp

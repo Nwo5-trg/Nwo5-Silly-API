@@ -1,4 +1,5 @@
 #include <utils/include.hpp>
+#include "Geode/ui/Toggler.hpp"
 
 #define FTS_FUZZY_MATCH_IMPLEMENTATION
 #include <Geode/external/fts/fts_fuzzy_match.h>
@@ -8,13 +9,23 @@ using namespace geode::prelude;
 
 namespace nwo5::utils {
     bool isToggled(CCObject* toggler) {
-        return !static_cast<CCMenuItemToggler*>(toggler)->m_toggled;
+        if (auto cocosToggler = typeinfo_cast<CCMenuItemToggler*>(toggler)) {
+            return !cocosToggler->m_toggled;
+        }
+        else if (auto geodeToggler = typeinfo_cast<Toggler*>(toggler)) {
+            return geodeToggler->isToggled();
+        }
+
+        return false;
     }
     void toggleWithCallback(CCObject* toggler, bool on) {
-        auto node = static_cast<CCMenuItemToggler*>(toggler);
-        
-        node->m_toggled = !on;
-        node->toggleWithCallback(on);
+        if (auto cocosToggler = typeinfo_cast<CCMenuItemToggler*>(toggler)) {
+            cocosToggler->m_toggled = !on;
+            cocosToggler->toggleWithCallback(on);
+        }
+        else if (auto geodeToggler = typeinfo_cast<Toggler*>(toggler)) {
+            geodeToggler->setToggled(on, true);
+        }
     }
 
     float getFontScaling(int font) {
