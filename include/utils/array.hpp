@@ -6,8 +6,8 @@ namespace nwo5::utils::array {
     using ArrayIndex = unsigned int;
 
     SILLY_API_DLL cocos2d::CCArray* copy(cocos2d::CCArray* array);
-    SILLY_API_DLL void clear(cocos2d::CCArray* array, bool release = false);
-    SILLY_API_DLL void remove(cocos2d::CCArray* array, cocos2d::CCArray* other, bool release = false);
+    SILLY_API_DLL void clear(cocos2d::CCArray* array, bool release = true);
+    SILLY_API_DLL void remove(cocos2d::CCArray* array, cocos2d::CCArray* other, bool release = true);
     SILLY_API_DLL cocos2d::CCArray* shared(cocos2d::CCArray* array, cocos2d::CCArray* other);
     SILLY_API_DLL std::optional<ArrayIndex> find(cocos2d::CCArray* array, cocos2d::CCObject* obj);
     template<typename ImplT = cocos2d::CCObject, typename T = std::remove_pointer_t<ImplT>, std::predicate<T*> Condition>

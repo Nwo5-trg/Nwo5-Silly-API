@@ -1,3 +1,8 @@
+## v3.6.1
+**Fixed**
+
+- ive just been leaking shit omg im so dumb
+
 ## v3.6.0
 **Added**
 

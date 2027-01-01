@@ -19,7 +19,7 @@ namespace nwo5::editor::selection {
                 ui()->m_selectedObject = nullptr;
             }
             
-            ui()->m_selectedObjects->removeObject(obj, false);
+            ui()->m_selectedObjects->removeObject(obj, true);
         }
     }
 
